@@ -1,0 +1,67 @@
+#samSettings small{font-size:13px;color:var(--muted);line-height:1.45}
+:is(#fxDialog,#frameSettings) .sam-launch{
+  display:flex;align-items:center;justify-content:center;gap:7px;width:100%;font-size:13px;
+  --tip-color:#c7b5ff;background:#26233a;border-color:#514b73;color:#d0c4f6
+}
+:is(#fxDialog,#frameSettings) .sam-launch:hover:not(:disabled){background:#373051;border-color:#9485cb}
+.sam-launch svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round}
+#samLab{--sam:#c7b5ff;--side:#93e5d3}
+#samLab .inspector-head{grid-template-columns:minmax(0,1fr) auto}
+#samLab .inspector-actions{grid-column:2}
+#samLab .mode-title{display:grid;min-width:0;gap:4px}
+#samLab #samCurrent{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+#samLab small{line-height:1.45;color:#afbfcb;font-size:13px}
+#samStage{position:relative;min-width:0;min-height:0;overflow:hidden;background:#090e13;border:1px solid #303c46;border-radius:8px}
+#samCanvas{position:absolute;inset:0;margin:auto;touch-action:none;cursor:crosshair;outline:none}
+#samCanvas[aria-disabled=true]{cursor:default}
+#samFrameStatus{position:absolute;inset:50% 12px auto;transform:translateY(-50%);text-align:center;pointer-events:none}
+#samLab .sam-inspector{display:flex;flex-direction:column;gap:10px}
+#samLab .sam-block{display:grid;gap:10px;align-content:start;min-width:0;border:1px solid #33434e;
+  border-radius:8px;background:#151e26;padding:13px;font-size:14px}
+#samLab h3{color:#d5e0e9}
+#samLab .sam-block:first-child{border-color:#51496e}
+#samLab .sam-block:first-child h3{color:var(--sam)}
+#samSettings,#samLab .sam-block:first-child{--tip-color:#c7b5ff}
+#samLab #samTools button{--tip-color:var(--tone)}
+#samLab :is(#samUse,#samRun){--tip-color:#93e5d3}
+#samLab #samRun.stopping{--tip-color:#ffb6b1}
+#samLab #samWarnings{--tip-color:#ffbf69}
+#samTools{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:5px}
+#samLab #samTools button,#samLab #samClear{padding:6px 5px;font-size:13px}
+#samLab #samTools [data-tool=positive]{--tone:#88ecd5}
+#samLab #samTools [data-tool=negative]{--tone:#ffa9a2}
+#samLab #samTools [data-tool=box]{--tone:#ffda8b}
+#samLab #samTools [aria-pressed=true]{color:var(--tone);border-color:color-mix(in srgb,var(--tone) 60%,#212932);
+  background:color-mix(in srgb,var(--tone) 16%,#161e26)}
+#samLab .sam-row{display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+#samLab #samPoints{font:13px/1.35 var(--font);color:var(--muted)}
+#samLab label{display:flex;align-items:center;gap:5px;font-size:13px}
+#samLab label input{margin:0}
+#samLab #samScope{min-width:0;width:100%}
+#samLab #samRun,#samLab #samUse:not(:disabled){background:#21453f;border-color:#538f83;color:#bdf4e9}
+#samLab :is(#samRun,#samUse):not(:disabled):hover{background:#295a50;border-color:#83d7c6}
+#samLab #samRun.stopping{background:#42282a;border-color:#9c5356;color:#ffb6b1}
+#samLab #samProgress{color:#96ddcf;line-height:1.4;font-size:13px;overflow-wrap:anywhere}
+#samLab #samProgress:empty{display:block;min-height:1.4em}
+#samLab #samProgress.problem,#samLab #samWarnings,#samLab #samLimit{color:#ffce85}
+#samWarnings{font:13px/1.45 var(--font);display:flex;flex-wrap:wrap;gap:6px}
+#samWarnings span{width:100%}
+#samLab #samWarnings button{font-size:12px;padding:3px 7px;color:inherit}
+#samTransport{display:flex;align-items:center;justify-content:center;gap:8px;flex:none;min-width:0;width:100%}
+#samTransport .fx-playback{height:calc(clamp(38px,7.5dvh,62px) + 17px);width:38px;flex:none}
+#samLab #samRail{min-width:0;justify-content:safe center;margin:0;padding:4px 2px;touch-action:pan-y;cursor:ew-resize}
+#samLab #samRail button{position:relative;flex-basis:60px;cursor:ew-resize}
+#samRail button[data-marked]::before,#samRail button[data-issue]::after{content:"";position:absolute;top:3px;width:8px;height:8px;
+  border:1px solid #0b1118;border-radius:50%;background:var(--sam);left:3px}
+#samRail button[data-issue]::after{background:#ffbf69;right:3px;left:auto}
+#samLab #samRail.panning,#samLab #samRail.panning *{cursor:grabbing}
+@media(max-height:740px){
+  #samLab .sam-inspector{gap:7px}
+  #samLab .sam-block{padding:9px;gap:7px}
+  #samLab small{line-height:1.28}
+}
+@media(max-width:640px){
+  #samLab .inspector-head{grid-template-columns:minmax(0,1fr);gap:7px}
+  #samLab .inspector-actions{grid-column:1;justify-self:stretch;justify-content:end;flex-wrap:wrap}
+  #samLab .sam-block{padding:9px}
+}

@@ -1,0 +1,917 @@
+<!doctype html>
+<html lang="{{language.code}}">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>{{studio.editor_contrast_studio}}</title>
+<link rel="icon" href="data:,">
+<script id="startupData" type="application/json"></script>
+<script defer src="/desktop.js"></script>
+<script defer src="/timeline.js"></script>
+<script defer src="/drafts.js"></script><script defer src="/contours.js"></script>
+<link rel="stylesheet" href="/keyframes.css"><script defer src="/keyframes.js"></script>
+<link rel="stylesheet" href="/key-graphs.css"><script defer src="/key-graphs.js"></script>
+<script defer src="/contributions.js"></script>
+<link rel="stylesheet" href="/inspection.css"><script defer src="/workflow.js"></script><script defer src="/inspection.js"></script>
+<script defer src="/project-noise.js"></script>
+<script defer src="/timeline-view.js"></script>
+<script defer src="/source-picker.js"></script>
+<script defer src="/playback.js"></script>
+<script defer src="/workspace-sync.js"></script>
+<script defer src="/project-folders.js"></script>
+<script defer src="/comparison-view.js"></script>
+<script defer src="/quality.js"></script>
+<script defer src="/passport.js"></script>
+<script defer src="/marker-timeline.js"></script><script defer src="/markers.js"></script>
+<script defer src="/diagnostics.js"></script>
+<script defer src="/effect-stack.js"></script>
+<script defer src="/group-editor.js"></script>
+<script defer src="/instance-links.js"></script>
+<script defer src="/effect-brackets.js"></script>
+<script defer src="/crop-handles.js"></script>
+<script defer src="/preview-transport.js"></script>
+<link rel="stylesheet" href="/timing-dialog.css"><script defer src="/timing-dialog.js"></script>
+<script defer src="/inspector.js"></script><link rel="stylesheet" href="/inspector.css">
+<link rel="stylesheet" href="/report.css"><link rel="stylesheet" href="/projects.css"><script defer src="/frame-settings.js"></script><script defer src="/lanes.js"></script><script defer src="/timing.js"></script><script defer src="/projects.js"></script><script defer src="/report.js"></script>
+<link rel="stylesheet" href="/modifiers.css"><script defer src="/modifiers.js"></script>
+<link rel="stylesheet" href="/sam-lab.css"><script defer src="/sam-canvas.js"></script><script defer src="/sam-lab.js"></script>
+<link rel="stylesheet" href="/quality.css">
+<link rel="stylesheet" href="/passport.css">
+<link rel="stylesheet" href="/markers.css">
+<link rel="stylesheet" href="/project-folders.css">
+<link rel="stylesheet" href="/desktop.css">
+</head>
+<body><main>
+<div class="spread" id="workspace">
+<section class="viewer" id="viewer" aria-label="{{studio.video_preview}}">
+<section id="welcome" hidden aria-labelledby="welcomeTitle">
+<div class="welcome-inner">
+<svg viewBox="0 0 56 48" width="56" height="48" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linejoin="round"><rect x="3" y="5" width="50" height="38" rx="5"/><path d="M12 5v38m32-38v38M3 15h9M3 24h9M3 33h9m32 0h9m-9-9h9m-9-9h9M24 17l11 7-11 7z"/></svg>
+<h2 id="welcomeTitle">{{studio.start_with_a_video}}</h2>
+<p>{{studio.drop_one_or_more_clips_here_to}}</p>
+<button class="primary" id="welcomeImport">{{studio.import_video}}</button>
+<div><button id="welcomeRestore">{{studio.open_archive}}</button><button id="welcomeAgent">{{studio.connect_an_agent}}</button></div>
+<output id="welcomeStatus" role="status"></output>
+</div>
+</section>
+<div class="screen" id="screen"><figure id="before" hidden><img alt="{{studio.original_video}}"><figcaption></figcaption></figure><figure id="after"><img alt="{{studio.current_edit}}"><figcaption></figcaption></figure><span id="interlude" hidden>{{studio.replay_transition}}</span><button id="expand" type="button" aria-label="{{studio.full_screen}}"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path class="fullscreen-enter" d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/><path class="fullscreen-exit" d="M4 9h5V4m6 0v5h5m0 6h-5v5m-6 0v-5H4"/></svg></button></div>
+</section>
+<aside id="inspector" aria-label="{{studio.project_inspector}}">
+<header class="dock-head">
+<div class="dock-tools">
+<h1>Contrast Studio</h1>
+<div class="dock-group" role="group" aria-label="{{studio.edits}}">
+<button id="undo" aria-label="{{studio.undo}}" disabled><svg viewBox="0 0 24 24"><path d="M9 5 3 11l6 6M4 11h10q7 0 7 8"/></svg></button>
+<button id="redo" aria-label="{{studio.redo}}" disabled><svg viewBox="0 0 24 24"><path d="m15 5 6 6-6 6m5-6H10q-7 0-7 8"/></svg></button>
+</div>
+<div class="dock-group" role="group" aria-label="{{studio.information_settings_and_export}}">
+<button id="openHelp" aria-haspopup="dialog" aria-label="{{studio.help}}"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4.5 2.6C12 12.5 12 13 12 14m0 3h.01"/></svg></button>
+<button id="studioSettings" type="button" aria-label="{{studio.editor_settings}}" aria-haspopup="dialog" data-tip="{{studio.set_preview_and_analysis_options_for_all}}"><svg viewBox="0 0 24 24"><path d="m10 2-.6 2.5-2 .9L5 4.2 2.5 8.5l2 1.8v3.4l-2 1.8L5 19.8l2.4-1.2 2 .9L10 22h4l.6-2.5 2-.9 2.4 1.2 2.5-4.3-2-1.8v-3.4l2-1.8L19 4.2l-2.4 1.2-2-.9L14 2z"/><circle cx="12" cy="12" r="3.5"/></svg></button>
+<button id="renderProject" type="button" aria-label="{{studio.render_mp4}}" disabled><svg viewBox="0 0 24 24"><path d="M3 10h18v11H3zM3 10 2 6l18-4 1 4zM7 5l3 3m3-4 3 3"/></svg></button>
+<button id="shortcutHelp" type="button" aria-label="{{studio.keyboard_shortcuts}}" popovertarget="shortcutPanel"><svg viewBox="0 0 24 24"><rect x="2" y="5" width="20" height="14" rx="2"/><path d="M6 9h.1m3.9 0h.1m3.9 0h.1m3.9 0h.1M6 12h.1m3.9 0h.1m3.9 0h.1m3.9 0h.1M8 15h8"/></svg></button>
+</div>
+</div>
+<div class="dock-project">
+<button id="projectSelect" popovertarget="projectMenu" aria-haspopup="dialog" aria-label="{{studio.open_project}}" disabled>
+<span id="projectPath"></span><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6"/></svg>
+</button>
+</div>
+<div class="desktop-job"><output id="projectActivity" role="status" hidden></output><button type="button" id="stopJob" aria-label="{{studio.cancel_job}}" data-tip="{{studio.stop_this_job_at_the_next_safe}}" hidden>■</button></div>
+<nav id="sections" aria-label="{{studio.inspector_tabs}}">
+<button data-pane="projectPane" aria-pressed="true" data-tip="{{studio.clips_processing_and_export_for_the_open}}">{{studio.project}}</button>
+<button data-pane="framePane" id="objectTab" data-tip="{{studio.properties_of_the_selected_timeline_item}}">{{studio.frame}}</button>
+<button data-pane="analysisPane">{{studio.analysis}}</button>
+<button id="markerTab" data-pane="markerPane" data-tip="{{studio.add_points_and_ranges_then_export_their}}">{{studio.markers}}</button>
+<button data-pane="historyPane">{{studio.history}}</button>
+<button data-pane="libraryPane">{{studio.assets}}</button>
+</nav>
+</header>
+<div id="projectMenu" popover role="dialog" aria-labelledby="projectMenuTitle">
+  <div class="catalog-head">
+    <strong id="projectMenuTitle">{{studio.projects}}</strong>
+    <button id="newFolder" data-tip="{{studio.create_a_folder_and_choose_clips_and}}">
+      <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 19V5h7l3 3h8v11ZM9 13h6m-3-3v6"/></svg>{{studio.new_folder}}
+    </button>
+    <span id="folderCount" hidden></span>
+  </div>
+  <label id="folderNameField" hidden>{{studio.name}}<input id="folderName" maxlength="80" autocomplete="off"></label>
+  <input id="projectFilter" type="search" aria-label="{{studio.search_projects_and_folders}}" placeholder="{{studio.find_a_project_or_folder}}" autocomplete="off">
+  <div id="projectTree"></div>
+  <div id="folderRemoval" hidden><strong></strong><p>{{studio.all_projects_will_stay_in_unfiled}}</p></div>
+  <output id="folderError" role="alert" hidden></output>
+  <div id="folderActions" hidden>
+    <button id="deleteFolder" data-tip="{{studio.delete_only_the_folder_all_projects_will}}">{{studio.delete_folder}}</button>
+    <button id="cancelFolder">{{studio.cancel}}</button>
+    <button id="saveFolder" class="primary">{{studio.create}}</button>
+  </div>
+</div>
+<dialog class="preferences" id="passportDialog" aria-labelledby="passportTitle">
+<div class="dialoghead"><h2 id="passportTitle">{{settings.project_brief}}</h2>
+<div class="inspector-actions"><button type="submit" form="passportForm" id="savePassport">{{settings.save}}</button>
+<button class="dialog-close" aria-label="{{settings.close}}" data-close data-tip="{{settings.close_the_brief_the_draft_stays_available}}"></button></div></div>
+<output id="passportStatus" role="status"></output>
+<div class="preferences-body">
+<nav id="passportTabs" aria-label="{{settings.brief_section}}">
+<button type="button" data-pane="briefIntent">{{settings.intent}}</button>
+<button type="button" data-pane="briefTargets">{{settings.settings_and_files}}</button>
+</nav>
+<form id="passportForm">
+<fieldset id="briefIntent"></fieldset>
+<fieldset id="briefTargets" hidden></fieldset>
+</form></div>
+</dialog>
+<dialog class="preferences" id="studioPreferences" aria-labelledby="studioPreferencesTitle">
+<div class="dialoghead"><h2 id="studioPreferencesTitle">{{studio.editor_settings}}</h2><button class="dialog-close" aria-label="{{settings.close}}" data-close></button></div>
+<div class="preferences-body">
+<fieldset id="languageOptions"><legend>{{settings.interface}}</legend>
+<label for="languagePicker">{{settings.language}}</label>
+<select id="languagePicker" data-tip="{{settings.change_the_editor_language_project_names_notes}}"></select>
+<output id="languageStatus" role="status"></output>
+</fieldset>
+<fieldset id="agentOptions"><legend>{{settings.ai_agent_mcp}}</legend>
+<label for="agentAccess">{{settings.access}}</label>
+<select id="agentAccess" data-tip="{{settings.applies_to_external_agents_using_this_library}}">
+<option value="off">{{settings.off}}</option><option value="read">{{settings.read_only}}</option><option value="edit">{{settings.read_and_edit}}</option>
+</select>
+<div class="agent-grid">
+<span>{{settings.import_folder}}</span><code id="agentInbox"></code>
+<span>{{settings.export_folder}}</span><code id="agentExports"></code>
+</div>
+<div id="agentDirectoryList"></div>
+<button id="shareDirectory" data-tip="{{settings.allow_an_agent_to_import_media_and}}">{{settings.share_folder}}</button>
+<button id="copyConnection" data-tip="{{settings.copy_a_configuration_for_a_local_mcp}}">{{settings.copy_mcp_configuration}}</button>
+<output id="agentStatus" role="status"></output>
+<details><summary>{{settings.connection_details}}</summary>
+<textarea id="agentConfig" rows="8" readonly spellcheck="false" aria-label="{{settings.mcp_configuration}}"></textarea></details>
+</fieldset>
+  <fieldset><legend>{{settings.project_updates}}</legend>
+    <label data-tip="{{settings.jump_to_the_first_affected_position_after}}"><input type="checkbox" id="followEdits"> {{settings.follow_edits}}</label>
+  </fieldset>
+  <fieldset><legend>{{settings.before_after_comparison}}</legend>
+    <label for="guideVisibility">{{settings.outlines_points_and_handles}}</label>
+    <select id="guideVisibility" data-tip="{{settings.choose_which_side_shows_editing_guides_during}}">
+      <option value="both">{{settings.both_sides}}</option>
+      <option value="before">{{settings.before_only}}</option>
+      <option value="after">{{settings.after_only}}</option>
+      <option value="none">{{settings.hide_on_both_sides}}</option>
+    </select>
+  </fieldset>
+  <fieldset id="samSettings"><legend>{{sam.lab}}</legend>
+    <label data-tip="{{sam.toggle_tip}}"><input type="checkbox" id="samEnabled"> {{sam.toggle}}</label>
+    <small id="samInstallation" role="status">{{sam.checking}}</small>
+  </fieldset>
+<fieldset id="methodSettings"><legend>{{settings.motion_analysis}}</legend><div id="methodGrid"></div>
+<label>{{settings.analysis_width}}<select id="motionWidth" data-tip="{{settings.scale_the_image_to_this_width_for}}"><option>144</option><option selected>240</option><option>360</option></select></label>
+<label>{{settings.previous_steps}}<select id="motionHistory" data-tip="{{settings.how_many_previous_velocities_to_use_for}}"><option>1</option><option>2</option><option selected>3</option><option>4</option><option>5</option></select></label>
+<label data-tip="{{settings.blue_arrows_show_predicted_motion_orange_arrows}}"><input id="motionOverlay" type="checkbox"> {{settings.preview_vectors}}</label>
+</fieldset>
+<fieldset><legend>{{settings.timeline_and_preview_measurements}}</legend>
+<button id="runMotion" data-tip="{{settings.update_the_selected_timeline_rows_frame_details}}">{{settings.update_measurements}}</button>
+<output id="motionStatus" role="status"></output>
+<p id="calibration"></p></fieldset>
+<button id="editShortcuts">{{studio.keyboard_shortcuts}}</button>
+</div></dialog>
+<div id="renderPanel" popover role="region" aria-label="{{studio.render_mp4}}">
+  <div id="renderScope" hidden>
+    <label>{{settings.export}}<select id="exportClip" data-tip="{{settings.the_selected_instance_keeps_the_canvas_tracks}}"></select></label>
+    <button id="startExport">{{settings.choose_a_folder_and_save_the_mp4}}</button>
+  </div>
+  <output id="renderStatus" role="status"></output>
+</div>
+<div id="shortcutPanel" popover role="region" aria-labelledby="shortcutHeading">
+<h2 id="shortcutHeading">{{studio.keyboard_shortcuts}}</h2>
+<h3>{{settings.preview}}</h3><ul>
+<li><kbd>{{settings.space}}</kbd> {{settings.play_pause_or_repeat_the_bracketed_range}}</li>
+<li><kbd>← / →</kbd> {{settings.previous_or_next_rendered_frame}}</li>
+<li><kbd>Shift + ← / →</kbd> {{settings.step_one_column}}</li>
+<li><kbd>↑ / ↓</kbd> {{settings.preview_other_tracks_in_the_same_column}}</li>
+<li><kbd>{{settings.shift_click}}</kbd> {{settings.preview_a_specific_cell}}</li>
+<li><kbd>{{settings.alt_click}}</kbd> {{settings.move_the_playhead_without_scrolling}}</li>
+</ul>
+<h3>{{settings.timeline_and_groups}}</h3><ul>
+<li><kbd>{{settings.mouse_wheel}}</kbd> {{settings.zoom_timeline}}</li>
+<li><kbd>{{settings.shift_wheel}}</kbd> {{settings.scroll_horizontally}}</li>
+<li><kbd>{{settings.ctrl_click}}</kbd> {{settings.add_or_remove_a_cell_from_the}}</li>
+<li><kbd>{{settings.ctrl_drag}}</kbd> {{settings.select_a_range}}</li>
+<li><kbd>Ctrl + G / U</kbd> {{settings.group_ungroup}}</li>
+</ul>
+<h3>{{studio.history}}</h3><ul>
+<li><kbd>Ctrl + Z</kbd> {{studio.undo}}</li>
+<li><kbd>Ctrl + Y / Ctrl + Shift + Z</kbd> {{studio.redo}}</li>
+<li><kbd>Esc</kbd> {{settings.close_popover}}</li>
+</ul>
+</div>
+<div id="dockBody">
+<section id="markerPane" hidden>
+<output id="markerStatus" role="status"></output>
+<details open class="dock-block" id="markerListBlock">
+<summary data-tip="{{markers.points_and_inclusive_ranges_follow_a_specific}}">{{studio.markers}} <span id="markerCount"></span></summary>
+<div class="marker-buttons">
+<button id="markerNew" class="marker-primary" data-tip="{{markers.add_a_point_or_range_at_the}}">{{markers.add_marker}}</button>
+<button id="markerExport" data-tip="{{markers.save_the_marker_times_and_clip_positions}}">{{markers.export_json}}</button>
+</div>
+<form id="markerEditor" hidden>
+<div class="card-head"><b id="markerTitle">{{markers.new_marker}}</b><button type="button" class="dialog-close" id="markerCancel" aria-label="{{markers.close_marker_editor}}" data-tip="{{markers.close_the_form_and_discard_unsaved_marker}}"></button></div>
+<label>{{markers.clip}}<select id="markerTarget" required></select></label>
+<label>{{markers.type}}<select id="markerKind"><option value="point">{{markers.point}}</option><option value="range">{{markers.range}}</option></select></label>
+<div class="marker-index"><label for="markerFirst" id="markerFirstLabel">{{studio.frame}}</label>
+<input id="markerFirst" type="number" min="1" step="1" required>
+<button type="button" id="markerSetFirst" data-tip="{{markers.use_the_current_output_frame_in_the}}">{{markers.playhead}}</button></div>
+<div class="marker-index" id="markerEndRow"><label for="markerLast" data-tip="{{markers.the_last_frame_is_included}}">{{markers.through}}</label>
+<input id="markerLast" type="number" min="1" step="1">
+<button type="button" id="markerSetLast" data-tip="{{markers.include_the_current_output_frame_as_the}}">{{markers.playhead}}</button></div>
+<label>{{markers.label}}<input id="markerLabel" maxlength="120" placeholder="{{markers.marker_name}}"></label>
+<label>{{markers.color}}<select id="markerColor"></select></label>
+<label>{{markers.symbol}}<select id="markerIcon"></select></label>
+<label data-tip="{{markers.optional_identifier_for_related_markers_in_exported}}">{{markers.tag}}<input id="markerValue" maxlength="120"></label>
+<label data-tip="{{markers.optional_json_object_for_custom_information}}">{{markers.metadata}}<textarea id="markerMetadata" maxlength="4096" rows="2" placeholder="{}"></textarea></label>
+<output id="markerFormError" role="status"></output>
+<div class="marker-buttons"><button id="markerSave" type="submit" class="marker-primary">{{settings.save}}</button>
+<button type="button" id="markerDelete" class="marker-delete" data-tip="{{markers.remove_only_this_marker_use_ctrl_z}}">{{markers.delete_marker}}</button></div>
+</form>
+<div id="markerList"></div>
+</details>
+</section>
+<section id="projectPane">
+<section class="inspector-card" id="passportCard">
+<div class="card-head"><h2>{{settings.project_brief}}</h2><button id="openPassport" aria-haspopup="dialog" data-tip="{{library.check_the_current_timeline_against_the_goals}}">{{library.open}}</button></div>
+<p id="passportGoal"></p></section>
+<section id="clipCard" class="inspector-card"><h2 id="clipHeading">{{markers.clip}}</h2><dl class="frame-fields"><div><dt>{{library.frames_in_edit}}</dt><dd id="clipCount"></dd></div><div><dt>{{library.duration}}</dt><dd id="clipDuration"></dd></div></dl>
+<details open id="assemblySeams"><summary>{{library.track_joins}}</summary><div id="assemblySeamList"></div><button id="endSeamLoop" hidden>{{library.back_to_full_sequence}}</button></details>
+</section>
+<details open id="arranger"><summary>{{library.sequence_clips}}</summary><div id="partsList"></div><label>{{library.nested_project}}<select id="partProject"></select></label><label>{{library.track}}<select id="partLane"></select></label><button id="addPart" data-tip="{{library.add_an_independent_copy_of_the_current}}">{{library.add_clip}}</button></details>
+<details open class="dock-block" id="linkPanel" hidden><summary data-tip="{{library.sync_selected_instances_of_one_clip_check}}">{{library.linked_instances}}</summary>
+<label>{{library.source_instance}}<select id="linkSource"></select></label>
+<div id="linkTargets"></div>
+<label><input id="linkFull" type="checkbox"> {{library.include_timing_and_hidden_frames}}</label>
+<div class="link-buttons"><button id="linkAdd" data-tip="{{library.remember_the_selection_without_changing_the_edit}}">{{library.link}}</button>
+<button id="linkUpdate" data-tip="{{library.copy_current_edits_from_the_source_to}}">{{library.update}}</button>
+<button id="linkDetach" data-tip="{{library.remove_the_link_and_keep_the_current}}">{{library.unlink}}</button></div>
+<output id="linkInfo" role="status"></output></details>
+<details open class="dock-block" id="projectNoise">
+<summary data-tip="{{library.applied_after_compositing_local_filters_override_the}}">{{library.noise_reduction}} <span id="pnBadge"></span></summary>
+<fieldset id="pnControls">
+  <label class="pn-check"><input id="pnEnabled" type="checkbox"> {{library.enable_for_the_entire_project}}</label>
+  <label class="pn-method">{{library.method}}<select id="pnMethod"></select></label>
+  <div id="pnFields"></div>
+  <small id="pnHint"></small>
+  <label class="pn-check"><input id="pnTrend" type="checkbox"> {{library.preserve_gradual_changes}}</label>
+  <label class="pn-check"><input id="pnProtect" type="checkbox"> {{library.protect_motion}}</label>
+  <label class="pn-check" data-tip="{{library.fade_the_filter_over_four_visible_frames}}"><input id="pnSeams" type="checkbox"> {{library.preserve_clip_joins}}</label>
+  <div class="pn-actions">
+    <button id="pnPreview" data-tip="{{library.compare_on_this_clip_and_set_one}}">{{library.mask_and_comparison}}</button>
+    <button id="pnApply" disabled>{{library.apply}}</button>
+  </div>
+  <small id="pnScope"></small>
+  <div class="pn-actions">
+    <button id="pnTest" data-tip="{{library.compare_visible_frames_with_and_without_these}}">{{library.preview_without_saving}}</button>
+    <button id="pnReset" disabled>{{library.discard_draft}}</button>
+  </div>
+  <output id="pnStatus" role="status"></output>
+  <div id="pnReport"></div>
+</fieldset>
+</details>
+<details open id="checkOptions"><summary>{{library.edit_checks}}</summary>
+<label><input id="reviewLoop" type="checkbox"> {{library.check_the_end_to_start_loop}}</label>
+</details>
+<details open><summary>{{library.mp4_export}}</summary>
+<fieldset id="canvasOptions">
+  <legend data-tip="{{library.output_size_for_preview_analysis_and_export}}">{{library.project_canvas}}</legend>
+  <label>{{library.size}}<select id="canvasMode"><option value="auto">{{library.match_first_clip}}</option><option value="custom">{{library.custom_size}}</option></select></label>
+  <div id="canvasFields" hidden>
+    <label>{{library.width}}<input id="canvasWidth" type="number" min="16" max="8192" step="2" required>{{library.px}}</label>
+    <label>{{library.height}}<input id="canvasHeight" type="number" min="16" max="8192" step="2" required>{{library.px}}</label>
+  </div>
+  <label>{{library.framing}}<select id="canvasFit" data-tip="{{library.fit_keeps_the_full_image_and_adds}}"><option value="contain">{{library.fit}}</option><option value="cover">{{library.fill}}</option></select></label>
+  <button id="applyCanvas" type="button" disabled>{{library.apply_canvas}}</button>
+</fieldset>
+<label>{{library.h_264_quality}}<select id="exportCrf" data-tip="{{library.lower_crf_retains_more_detail_and_produces}}">
+<option value="12">{{library.maximum_crf_12}}</option><option value="16" selected>{{library.high_crf_16}}</option><option value="20">{{library.compact_crf_20}}</option>
+</select></label></details>
+<output id="projectOptionsStatus" role="status"></output>
+<details open class="dock-block" id="fileOptions"><summary>{{library.project_files}}</summary>
+<button id="importProject" data-tip="{{library.choose_one_video_or_assemble_several_files}}">{{library.import_as_new_project}}</button>
+<div class="desktop-actions">
+<button id="archiveProject" data-tip="{{library.save_the_selected_project_its_media_edits}}">{{library.save_archive}}</button>
+<button id="restoreProject" data-tip="{{library.import_an_archive_as_a_new_project}}">{{studio.open_archive}}</button>
+</div><output id="archiveStatus" role="status"></output></details>
+<details open id="newProjectOptions"><summary>{{library.new_project}}</summary><label>{{library.project_name}}<input id="projectName" maxlength="80"></label><label>{{library.based_on}}<select id="projectAsset"></select></label>
+<label id="projectFolderField" hidden>{{library.folder}}<select id="projectFolder" data-tip="{{library.where_the_new_project_appears_in_the}}"></select></label>
+<button id="createProject" data-tip="{{library.create_a_clip_project_from_a_video}}">{{library.create_project}}</button></details>
+</section>
+<section id="libraryPane" hidden>
+<section class="resource-catalog" aria-label="{{library.asset_library}}"><label class="upload">{{library.add_videos_or_images}}<input id="assetFile" type="file" accept="video/*,image/*" multiple></label><div class="catalog-filters"><label>{{library.search}}<input id="assetQuery" type="search" aria-label="{{library.search_assets}}" placeholder="{{library.search_by_name}}"></label><label>{{markers.type}}<select id="assetKind" aria-label="{{library.asset_type}}"><option value="">{{library.all_types}}</option><option value="video">{{library.videos}}</option><option value="art">{{library.images}}</option></select></label></div><div id="assetList"></div></section>
+<details open><summary>{{library.add_a_processed_version_of_a_video}}</summary>
+<label>{{library.source_asset}}<select id="variantParent"></select></label>
+<label>{{library.ffmpeg_filters_in_order}}<input id="variantFilters" maxlength="1200" placeholder="deflicker=size=5:mode=am"></label>
+<label>{{library.review_result}}<input id="variantObservation" maxlength="500" placeholder="{{library.what_improved_and_what_side_effects_appeared}}"></label>
+<label class="upload">{{library.processed_video}}<input id="variantFile" type="file" accept="video/*"></label></details>
+</section>
+<section id="analysisPane" hidden>
+<p id="analysisEmpty" hidden>{{library.add_a_clip_to_the_project_to}}</p>
+<div id="analysisTools">
+<details class="dock-block" id="deliveryPanel" open hidden>
+<summary data-tip="{{inspector.checks_on_this_timeline_version_and_the}}">{{inspector.delivery_readiness}}</summary>
+<div id="deliverySummary"></div>
+<button id="verifyExport" hidden data-tip="{{inspector.decode_the_latest_mp4_and_compare_every}}">{{inspector.verify_mp4}}</button>
+<output id="verifyStatus" role="status"></output>
+</details>
+<details class="dock-block" id="reviewPanel" open><summary data-tip="{{inspector.checks_all_visible_transitions_counts_show_how}}">{{inspector.technical_analysis}}</summary>
+<div class="qc-head"><small id="analysisScope"></small>
+<button id="reviewOptions" class="scope-link" data-tip="{{inspector.configure_the_loop_check_for_this_project}}">{{inspector.loop_seam}}</button></div>
+<button id="reviewRun" class="primary" data-tip="{{inspector.check_visible_frames_joins_motion_color_detail}}">{{inspector.analyze_edit}}</button>
+<output id="reviewStatus" role="status"></output>
+<div id="reviewMethods"></div>
+<div id="reviewOutput" hidden>
+  <button id="openPixelAudit" data-tip="{{inspector.inspect_brighter_and_darker_regions_at_full}}">{{inspector.brightness_changes}}</button>
+  <div id="reviewItems"></div>
+  <button id="reviewMore">{{inspector.show_more}}</button>
+</div>
+<button id="reviewExport" hidden>{{inspector.save_json_report}}</button>
+</details>
+<details class="dock-block" id="aiPanel" open><summary data-tip="{{inspector.assessments_of_visible_frames_and_conclusions_from}}">{{inspector.ai_review}}</summary>
+<div id="qualitySummary"></div></details>
+<details open class="dock-block"><summary>{{inspector.tools}}</summary>
+<div class="tool-list">
+<button id="reviewCompare" aria-haspopup="dialog" data-tip="{{inspector.compare_two_selected_frames_or_the_current}}">{{inspector.compare_frames}}</button>
+<button id="openDrawing" aria-haspopup="dialog" data-tip="{{inspector.select_a_detail_to_measure_its_motion}}">{{inspector.track_region}}</button>
+</div></details>
+</div></section>
+<section id="framePane" hidden>
+<p id="emptyFrame" hidden>{{inspector.no_frames_yet_add_a_clip_on}}</p>
+<form id="frameJump">
+<label for="jumpTarget">{{inspector.go_to}}</label>
+<input id="jumpTarget" type="text" autocomplete="off" placeholder="{{inspector.or_c1_55}}" aria-label="{{inspector.timeline_position_or_frame_label}}" data-tip="{{inspector.enter_a_timeline_position_or_a_clip}}">
+<button type="submit" data-tip="{{inspector.jump_to_a_position_or_the_next}}" aria-label="{{inspector.go_to_frame}}">↵</button>
+</form>
+<label id="jumpChoices" hidden>{{inspector.timeline_occurrence}}<select id="jumpOccurrence"></select></label>
+<div id="objectProperties" hidden></div>
+<div id="singleTools" hidden>
+<h2 class="dock-title" id="selectionTitle" data-tip="{{inspector.the_bracket_defines_the_range_for_finding}}">{{inspector.current_range}}</h2>
+<details open class="dock-block" id="selectionActions"><summary data-tip="{{inspector.hiding_and_replacement_affect_the_selection_on}}">{{inspector.selection_actions}}</summary>
+<div class="selection-commands" id="selectionCommands"></div>
+<div class="cut-controls"><button data-edit="cut" data-help="removeHelp">{{inspector.hide_frames}}</button><button data-edit="previous" data-help="previousHelp">{{inspector.replace_with_previous_frame}}</button><button data-edit="next" data-help="nextHelp">{{inspector.replace_with_next_frame}}</button><button data-edit="restore" data-tip="{{inspector.undo_hiding_and_replacement_for_selected_frames}}">{{inspector.restore_frames}}</button></div></details>
+<details open class="dock-block clip-selection" id="cutSelection" aria-labelledby="selectionHeading"><summary id="selectionHeading" data-tip="{{inspector.enter_the_boundaries_or_ctrl_drag_to}}">{{inspector.find_a_range_to_cut}}</summary>
+<button class="selection-search" id="findBlocks" data-help="cutHelp"><span class="cv-label">CV</span> {{inspector.find_timeline_ranges}}</button><p id="blockStatus" role="status"></p>
+<dl class="frame-fields"><div data-tip="{{inspector.first_selected_position_in_this_project_starting}}"><dt><label for="rangeFrom">{{inspector.first_frame}}</label></dt><dd><input id="rangeFrom" type="number" min="1" value="1"></dd></div><div data-tip="{{inspector.last_selected_position_the_range_can_cross}}"><dt><label for="rangeTo">{{inspector.last_frame}}</label></dt><dd><input id="rangeTo" type="number" min="1" value="1"></dd></div>
+<div data-help="seamLimitHelp"><dt><label for="seamLimit">{{inspector.maximum_cv_change}}</label></dt><dd><input id="seamLimit" type="number" min="0" max="100" step="1" value="10" required> %</dd></div>
+<div data-help="offsetHelp"><dt><label for="seamOffset">{{inspector.max_offset_on_each_side}}</label></dt><dd><input id="seamOffset" type="number" min="0" step="1" value="10" required> {{inspector.frames}}</dd></div></dl>
+<button class="selection-search" id="searchCuts" data-help="seamLimitHelp"><span class="cv-label">CV</span> {{inspector.find_join_for_selection}}</button>
+<div id="candidates" aria-live="polite"></div></details>
+<details open class="dock-block clip-settings"><summary data-tip="{{inspector.match_the_edges_of_the_selected_range}}">{{inspector.transition_color}}</summary>
+<button id="matchColor" data-tip="{{inspector.match_the_bracketed_range_to_the_nearest}}">{{inspector.match_color}}</button>
+<button id="reviewColor" data-tip="{{inspector.play_the_join_with_and_without_the}}">{{inspector.compare_before_after}}</button>
+<button id="curveOpen" aria-haspopup="dialog" data-tip="{{inspector.adjust_the_source_image_before_layers_are}}">{{inspector.source_curves}}</button></details>
+</div>
+<section id="frameCard" class="inspector-card">
+<div class="card-head"><h2 id="motionFrame">{{studio.frame}}</h2><span id="frameVisibility" role="status" tabindex="0" hidden></span>
+<button id="frameActions" class="square" aria-label="{{inspector.frame_actions}}" aria-haspopup="menu" aria-controls="frameMenu" data-tip="{{inspector.selected_frame_actions}}">⋯</button></div>
+<div id="contextLayer"></div>
+<div class="property-box">
+<div class="card-head"><h3>{{inspector.modifiers}}</h3><button id="frameModifiers" class="square" aria-label="{{inspector.add_modifier}}" aria-haspopup="dialog" data-tip="{{inspector.add_modifier_to_frame}}"><svg aria-hidden="true" width="13" height="13" viewBox="0 0 13 13"><path d="M1.5 6.5h10M6.5 1.5v10" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/></svg></button></div>
+<div id="localModifiers"></div>
+</div>
+<details open id="frameDiagnostics"><summary data-help="aiHelp">{{help.ai_assessment}}</summary>
+<strong id="visualVerdict"></strong>
+<p id="reviewText" data-help="reviewHelp"></p></details>
+<details id="frameMeasurements" open><summary>{{help.technical_measurements}}</summary>
+<dl class="frame-fields" id="motionValues"></dl>
+<h3 class="dock-title" id="stackTitle" data-tip="{{help.processing_order_from_lower_layers_to_the}}">{{help.processing_order}}</h3>
+<dl class="frame-fields" id="fxReadout" hidden></dl>
+</details>
+<details open><summary>{{help.frame_comment}}</summary><p id="frameNote"></p><button id="writeFrameNote">{{help.add_comment}}</button></details>
+</section>
+<div id="contentNotes"></div></section>
+<dialog class="preferences" id="faq" aria-labelledby="faqTitle">
+<div class="dialoghead"><h2 id="faqTitle">{{studio.help}}</h2><button class="dialog-close" aria-label="{{settings.close}}" data-close></button></div>
+<div class="preferences-body">
+<section><nav id="faqTabs" aria-label="{{help.help_category}}"><button data-pane="displayHelp" aria-pressed="true">{{help.legend}}</button><button data-pane="requests" aria-pressed="false">{{help.what_to_ask_your_agent}}</button></nav><section id="displayHelp"><h2>{{help.cv_importance}}</h2>
+<div id="cvHelp"><p>{{help.contrast_studio_uses_opencv_to_compare_lab}}</p>
+<p>{{help.the_full_frame_contributes_40_of_the}}</p>
+<p>{{help.0_means_minimal_change_50_is_the}}</p></div>
+<h2>{{help.trajectory_and_flow}}</h2><p>{{help.the_cv_join_score_measures_changes_in}}</p>
+<p>{{help.red_importance_values_flag_frames_worth_keeping}}</p>
+<p>{{help.open_analysis_and_run_technical_analysis_to}}</p>
+<h2>{{inspector.transition_color}}</h2><p>{{help.bracket_the_frames_to_adjust_the_closest}}</p>
+<h2>{{help.find_potential_cuts}}</h2><p id="cutHelp">{{help.cv_scans_the_open_clip_for_ranges}}</p>
+<p id="seamLimitHelp">{{help.find_join_estimates_the_change_between_frames}}</p>
+<p id="offsetHelp">{{help.search_can_extend_the_selection_by_a}}</p>
+<p>{{help.a_blue_bracket_marks_a_temporary_range}}</p>
+<h2>{{help.ai_quality}}</h2><p id="aiHelp">{{help.an_agent_assesses_the_image_visually_good}}</p><div class="legend"><span><i data-grade="good"></i>{{help.good}}</span><span><i data-grade="uncertain"></i>{{help.uncertain}}</span><span><i data-grade="bad"></i>{{help.defect}}</span><span><i data-grade="unknown"></i>{{help.not_reviewed}}</span></div>
+<p id="reviewHelp">{{help.the_assessment_and_observation_belong_to_the}}</p>
+<p>{{help.hover_over_the_settings_hidden_or_comment}}</p>
+<h2>{{help.hide_and_replace_frames}}</h2><p id="removeHelp">{{help.hiding_skips_the_selected_frames_and_shortens}}</p>
+<p>{{help.click_a_frame_to_select_it_right}}</p>
+<p id="previousHelp">{{help.the_nearest_preceding_visible_frame_fills_the}}</p><p id="nextHelp">{{help.the_nearest_following_visible_frame_fills_the}}</p>
+<h2>{{help.frame_comparison}}</h2><p>{{help.ctrl_click_two_frames_on_any_tracks}}</p>
+<h2>{{help.shortcuts}}</h2><p>{{help.the_keyboard_button_in_the_inspector_opens}}</p>
+<h2>{{help.how_do_i_select_a_range}}</h2><p>{{help.ctrl_drag_across_tracks_to_select_cells}}</p></section>
+<section id="requests" hidden><dl id="guide">
+<dt>{{help.clean_up_frames}}</dt><dd>{{help.fix_the_frames_with_distorted_detail_the}}</dd>
+<dt>{{help.check_a_cut}}</dt><dd>{{help.review_frames_22_36_what_motion_would}}</dd>
+<dt>{{help.color_correction}}</dt><dd>{{help.remove_the_color_jump_at_the_join}}</dd>
+<dt>{{help.motion_rhythm}}</dt><dd>{{help.use_12_distinct_images_per_second_the}}</dd>
+<dt>{{help.repair_an_image}}</dt><dd>{{help.fix_the_eye_on_this_frame_the}}</dd>
+<dt>{{help.loops_and_transitions}}</dt><dd>{{help.check_the_transition_between_these_clips_the}}</dd>
+<dt>{{help.replace_a_clip}}</dt><dd>{{help.use_the_new_clip_version_the_agent}}</dd>
+<dt>{{help.export}}</dt><dd>{{help.deliver_a_finished_mp4_the_agent_can}}</dd>
+</dl></section></section>
+</div></dialog>
+<section id="historyPane" hidden>
+<h2>{{history.edit_history}}</h2>
+<div id="historyKinds" role="group" aria-label="{{history.entry_type}}">
+  <button data-kind="all" aria-pressed="true">{{history.all}}</button><button data-kind="decision">{{history.decisions}}</button><button data-kind="operation">{{history.operations}}</button>
+</div>
+<label class="history-scope">{{history.show}}<select id="historyScope">
+  <option value="project">{{studio.open_project}}</option><option value="range">{{history.selected_range}}</option><option value="all">{{history.all_projects}}</option>
+</select></label>
+<div id="journal"></div>
+<details open id="decisionEditor"><summary>{{history.record_decision}}</summary>
+<form id="decisionForm">
+  <label id="resolveRow" hidden>{{history.resolve_issue}}<select name="resolves" id="resolveReview" data-tip="{{history.select_a_pending_issue_to_record_a}}"></select></label>
+  <p id="resolveNote" hidden></p>
+  <label>{{history.scope}}<select name="scope"><option value="range">{{history.frame_or_range}}</option><option value="project">{{history.entire_project}}</option></select></label>
+  <label>{{history.status}}<select name="outcome"><option value="accepted">{{history.accepted}}</option><option value="rejected">{{history.rejected}}</option><option value="review">{{history.needs_review}}</option></select></label>
+  <label>{{studio.name}}<input name="title" maxlength="120" required></label>
+  <label>{{history.reason}}<textarea name="note" maxlength="3000" rows="2" required></textarea></label>
+  <label>{{history.alternatives}}<textarea name="alternatives" maxlength="2000" rows="2"></textarea></label>
+  <label>{{history.verification}}<textarea name="verification" maxlength="2000" rows="2"></textarea></label>
+  <label data-tip="{{history.which_changes_would_require_revisiting_this_decision}}">{{history.revisit_when}}<textarea name="revisit" maxlength="600" rows="2"></textarea></label>
+  <button type="submit">{{history.save_decision}}</button>
+</form></details>
+<details open id="report"><summary>{{history.groups_and_technical_report}}</summary>
+<section class="below"><h2>{{history.project_edit_groups}}</h2><div id="batchReports"></div></section>
+<details open class="summary"><summary>{{history.technical_edit_summary}}</summary><p id="intro" aria-live="polite"></p><div id="summary"></div></details>
+<section id="processedSources" hidden><h3>{{history.video_processing_in_project_assets}}</h3><div id="processedSourceList"></div></section>
+<section class="below"><h2>{{history.transitions}}</h2><p id="seamIntro"></p><div id="cuts"></div></section>
+<section class="below"><h2>{{history.edit_blocks}}</h2><div id="reportGroups"></div><details open><summary>{{history.create_block}}</summary><label>{{studio.project}}<select id="groupSlot"></select></label><label>{{history.edit}}<select id="groupField"><option value="range">{{history.loop_boundary}}</option><option value="grades">{{history.color_keys}}</option><option value="repairs">{{history.processed_images}}</option><option value="holds">{{history.frame_replacement}}</option><option value="cut">{{history.hidden_frames}}</option><option value="drop">{{history.frame_reduction}}</option></select></label><label>{{studio.name}}<input id="groupName" maxlength="80"></label><button id="addReportGroup">{{history.group_edits}}</button></details></section></details>
+</section>
+</div>
+</aside>
+<div class="viewer-foot">
+<div id="auditionBar" hidden><strong id="auditionTitle">{{history.preview_join}}</strong>
+<button id="playCut" aria-pressed="true">{{history.with_cut}}</button><button id="playCurrent" aria-pressed="false">{{timing.without_cut}}</button>
+<button id="cancelCut">{{timing.close_preview}}</button><button id="acceptCut">{{timing.apply_cut}}</button></div>
+<div class="timeline-matrix"><div id="metricLabels" aria-label="{{timing.analysis_metrics}}" hidden></div>
+<div id="frames" role="group" aria-label="{{timing.thumbnail_strip}}"><div id="groupTrack" role="group" aria-label="{{timing.frame_group_brackets}}" data-tip="{{timing.ctrl_drag_to_set_a_temporary_bracket}}"><div id="timingHeadings"></div></div><div id="frameRuler" aria-label="{{timing.project_frame_numbers}}"></div><div class="frame-row"><div id="frameTrack"></div><div id="laneCells"></div><div id="timingTrack" hidden aria-label="{{timing.timing_groups}}"></div><div id="editMarks"></div><span id="inspectedEye" role="img" aria-label="{{timing.previewing_a_cell}}" hidden></span><div id="timelineCursor" aria-hidden="true" hidden></div></div><div id="markerTrack" role="group" aria-label="{{studio.markers}}" hidden></div><div id="motionTracks"></div></div></div>
+<dialog id="sourcePicker" aria-labelledby="sourceHeading"><div class="dialoghead"><h2 id="sourceHeading"></h2><button id="uploadPicture">{{timing.from_file}}</button><input id="pictureFile" type="file" accept="image/*" hidden><button id="removeReplacement" hidden>{{timing.remove_replacement}}</button><button id="closePicker" class="dialog-close" type="button" aria-label="{{settings.close}}" data-tip="{{timing.close_window}}"></button></div><div class="source-controls"><label>{{timing.source}}<select id="sourceSet"></select></label><label>{{timing.find}}<input id="sourceQuery" type="search"></label></div><div id="sourceChoices"></div><div id="sourcePages"><button id="sourcePrev" aria-label="{{timing.previous_page}}">←</button><output id="sourcePage"></output><button id="sourceNext" aria-label="{{timing.next_page}}">→</button></div></dialog>
+<dialog id="timingDialog" aria-labelledby="timingTitle">
+  <div class="dialoghead inspector-head">
+    <div class="mode-title"><h2 id="timingTitle">{{timing.timing}}</h2><small id="timingScope"></small></div>
+    <nav class="editor-modes" aria-label="{{timing.timing_preview}}">
+      <button id="timingResult" data-tip="{{timing.preview_the_edit_with_the_current_timing}}">{{timing.result}}</button>
+      <button id="timingCompare" data-tip="{{timing.left_shows_the_edit_without_this_timing}}">{{timing.side_by_side}}</button>
+    </nav>
+    <div class="inspector-actions">
+      <button id="timingApply" disabled data-tip="{{timing.save_timing_and_compensation_as_one_action}}">{{timing.apply}}</button>
+      <button id="timingClose" class="dialog-close" aria-label="{{settings.close}}" data-tip="{{timing.close_without_saving_changes_in_this_window}}"></button>
+    </div>
+  </div>
+  <div class="fx-edit">
+    <div id="timingStage">
+      <figure><canvas></canvas><figcaption></figcaption></figure>
+      <figure><canvas></canvas><figcaption></figcaption></figure>
+      <output id="timingMessage" role="status"></output>
+    </div>
+    <section class="timing-settings" aria-label="{{timing.timing_settings}}">
+      <div class="timing-card">
+        <h3 data-tip="{{timing.speed_depends_on_the_intervals_between_images}}">{{timing.group_timing}}</h3>
+        <label for="timingSpeed">{{timing.speed}}</label><input id="timingSpeed" type="number" min="1" step="1" data-tip="{{timing.100_is_the_original_speed_the_result}}">
+        <input id="timingRate" type="range" min="1" aria-label="{{timing.speed_as_a_percentage}}" data-tip="{{timing.move_left_to_slow_down_or_right}}">
+        <span>{{timing.exposures}}</span><strong id="timingCount"></strong>
+        <span>{{timing.duration}}</span><strong id="timingDuration"></strong>
+      </div>
+      <div class="timing-card">
+        <h3 data-tip="{{timing.positions_on_the_full_timeline_the_arrow}}">{{timing.timeline_boundaries}}</h3>
+        <span>{{timing.start}}</span><strong id="timingStart"></strong>
+        <label for="timingEnd">{{timing.group_end}}</label><input id="timingEnd" type="number" step="1" data-tip="{{timing.position_of_the_last_image_after_retiming}}">
+        <label for="timingPin">{{timing.pin_from_frame}}</label><input id="timingPin" type="number" step="1" data-tip="{{timing.original_timing_resumes_at_this_position_you}}">
+        <div class="timing-card timing-tail">
+          <h3 data-tip="{{timing.the_editor_distributes_added_or_removed_exposures}}">{{timing.compensation}}</h3>
+          <span>{{history.scope}}</span><strong id="timingSpan"></strong>
+          <span>{{timing.change}}</span><strong id="timingShift"></strong>
+        </div>
+      </div>
+      <button id="timingRemove" class="danger" data-tip="{{timing.remove_the_entire_group_and_restore_the}}">{{timing.remove_timing}}</button>
+    </section>
+  </div>
+  <div id="timingTransport">
+    <div class="timing-side">
+      <span data-tip="{{timing.crossed_out_images_are_skipped_the_buttons}}">{{timing.timing}}</span>
+      <span data-tip="{{timing.original_frames_up_to_the_pinned_position}}">{{timing.original}}</span>
+    </div>
+    <div id="timingViewport">
+      <div id="timingRails">
+        <div id="timingChoices" role="group" aria-label="{{timing.image_exposures}}"></div>
+        <div id="timingRows">
+          <div id="timingAfter" class="timing-rail" role="group" aria-label="{{timing.group_timing_2}}"></div>
+          <div id="timingBefore" class="timing-rail" role="group" aria-label="{{timing.original}}"></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</dialog>
+<dialog id="fxDialog" aria-labelledby="fxTitle">
+  <div class="dialoghead inspector-head"><div class="mode-title"><h2 id="fxTitle"></h2><small id="fxScope"></small></div>
+    <nav class="editor-modes" aria-label="{{modifier.mode}}"></nav>
+    <div class="inspector-actions"><button id="fxApply" disabled>{{timing.apply}}</button>
+    <button id="fxBack" class="inspector-back" hidden data-tip="{{modifier.return_to_modifiers_without_applying_changes}}">{{modifier.back}}</button>
+    <button id="fxCancel" class="dialog-close" type="button" aria-label="{{settings.close}}" data-tip="{{modifier.close_without_applying_changes}}"></button></div></div>
+  <div class="fx-edit">
+    <div class="fx-images">
+      <figure id="fxStage" data-loading-label="{{frame_settings.loading_frame}}">
+        <div id="fxSurface">
+          <img id="fxOriginal" draggable="false" alt="{{modifier.before_effect}}"><img id="fxResult" draggable="false" alt="{{modifier.after_effect}}">
+          <div id="fxBox" class="crop-box" hidden></div>
+          <canvas id="fxContour" class="edit-guides" hidden></canvas>
+          <canvas class="before-guides" aria-hidden="true"></canvas>
+        </div>
+      </figure>
+    </div>
+    <div class="mod-block fx-scope">
+      <div id="fxGroup" class="modifier-library" hidden>
+        <div class="modifier-library-head">
+          <h3 data-tip="{{modifier.effects_on_this_exact_range_select_an}}">{{inspector.modifiers}}</h3>
+          <div class="modifier-tabs" id="fxTabs" role="group" aria-label="{{modifier.group_modifiers}}"></div>
+        </div>
+        <div id="fxStack"></div>
+        <div id="fxCatalog" hidden>
+          <div class="modifier-cards" id="fxCards"></div>
+          <div id="fxMaskTargets" hidden></div>
+        </div>
+      </div>
+      <section aria-label="{{modifier.settings_for_the_selected_area}}">
+        <div class="fx-section" id="fxParameters" role="group" aria-labelledby="fxParamTitle">
+          <div class="fx-row"><h3 id="fxParamTitle"></h3><span id="fxCurrent"></span><button id="fxReset" aria-label="{{modifier.reset_settings}}" data-tip="{{modifier.restore_the_original_values_at_this_frame}}">↺</button>
+            <button id="fxMore" aria-label="{{modifier.effect_actions}}" aria-haspopup="true" data-tip="{{modifier.commands_for_this_key_or_the_whole}}">⋯</button>
+          </div>
+        <label id="fxTargetRow"><strong>{{modifier.apply_to}}</strong><select id="fxTarget" aria-label="{{modifier.scope}}" data-tip="{{modifier.settings_masks_and_keys_belong_to_the}}"></select></label>
+        <strong id="fxOutputTarget" hidden>{{modifier.final_frame}}</strong>
+          <div id="noiseTools" hidden>
+            <strong id="noiseScope" hidden></strong>
+            <label>{{library.method}}<select id="noiseMethod"></select></label>
+            <label id="noiseReference">{{modifier.reference_frame}}<select id="noiseAnchor"></select></label>
+            <small id="noiseHint"></small>
+            <label data-tip="{{modifier.preserve_a_steady_change_in_local_average}}"><input type="checkbox" id="noiseTrend"> {{library.preserve_gradual_changes}}</label>
+            <label data-tip="{{modifier.keep_source_pixels_around_areas_that_change}}"><input type="checkbox" id="noiseProtect"> {{library.protect_motion}}</label>
+            <label id="noiseLoopRow" data-tip="{{modifier.treat_the_first_and_last_visible_frames}}"><input type="checkbox" id="noiseLoop"> {{modifier.include_loop}}</label>
+            <label id="noiseSeamsRow" hidden><input type="checkbox" id="noiseSeams"> {{library.preserve_clip_joins}}</label>
+          </div>
+          <div id="fxMapTools" hidden>
+            <strong>{{modifier.light_and_color_from_another_frame}}</strong>
+            <div class="fx-row"><label>{{modifier.reference}} <input type="number" id="fxRef" min="1"></label><label>{{modifier.radius}} <input type="number" min="2" max="128" id="fxRadius" value="24"> {{library.px}}</label></div>
+            <button id="fxCalculate">{{modifier.calculate_map}}</button><small id="fxMapReport"></small>
+          </div>
+          <div id="transformTools" hidden>
+            <label data-tip="{{modifier.drag_an_edge_or_corner_alt_resizes}}"><input type="checkbox" id="fxFraming"> {{modifier.show_transform_box}}</label>
+            <div class="fx-row"><label><input id="transformLock" type="checkbox" checked> {{modifier.link_axes}}</label></div>
+            <small>{{modifier.ctrl_drag_a_corner_to_move_one}}</small>
+            <details><summary>{{modifier.align_to_frame}}</summary>
+              <label>{{modifier.reference}} <input type="number" id="transformRef" min="1"></label>
+              <label>{{modifier.region}} <select id="transformArea"><option value="all">{{modifier.full_frame}}</option><option value="sides">{{modifier.side_edges}}</option><option value="top">{{modifier.top_third}}</option><option value="bottom">{{modifier.bottom_third}}</option><option value="mask">{{modifier.mask_outline}}</option></select></label>
+              <label><input type="checkbox" id="transformPerspective"> {{modifier.include_perspective}}</label>
+              <button id="transformMatch">{{modifier.preview_alignment}}</button><output id="transformMatchInfo" role="status"></output>
+            </details>
+          </div>
+          <div id="fxFields"></div>
+          <label id="fxBorderRow">{{modifier.edge_fill}}<select id="fxBorder"><option value="mirror">{{modifier.mirror}}</option><option value="edge">{{modifier.extend_edge}}</option><option value="black">{{modifier.black_background}}</option><option value="transparent">{{modifier.show_lower_track_through_transparent_edges}}</option></select></label>
+          <small id="fxOpacityHint" hidden></small>
+          <div class="fx-section" id="fxMaskTools" data-kind="mask" role="group" aria-labelledby="fxMaskTitle">
+          <div class="fx-row"><h3 id="fxMaskTitle" data-tip="{{modifier.edit_the_selected_contour_all_contours_apply}}">{{modifier.mask}}</h3><button id="fxDraw"></button></div>
+          <div id="fxMaskFields" hidden>
+            <div class="mask-selector">
+              <label>{{modifier.contour}} <select id="fxMaskIndex" data-tip="{{modifier.choose_a_mask_to_edit_its_points}}"></select></label>
+              <button id="fxMaskAdd" data-tip="{{modifier.add_an_independent_contour_to_this_effect}}">{{modifier.mask_2}}</button>
+            </div>
+            <label id="fxMaskModeRow">{{modifier.operation}}
+              <select id="fxMaskMode" data-tip="{{modifier.operations_run_from_top_to_bottom_union}}"></select>
+            </label>
+            <small id="fxMaskReport"></small>
+            <template id="maskControls">
+            <div class="fx-row">
+              <label data-tip="{{modifier.connect_points_with_bezier_curves}}"><input data-field="Smooth" type="checkbox" checked> {{modifier.smooth_contour}}</label>
+              <label data-tip="{{modifier.apply_the_effect_outside_the_contour}}"><input data-field="Invert" type="checkbox"> {{modifier.invert}}</label>
+            </div>
+            <label class="fx-feather">{{modifier.feather}} <input data-field="Feather" data-tip="{{modifier.width_of_the_soft_edge_inside_the}}" type="range" min="0" max="128" value="8"><output data-field="FeatherValue"></output></label>
+            <div class="fx-row"><button data-field="DeletePoint" data-tip="{{modifier.delete_the_selected_point_or_the_last}}">{{modifier.delete_point}}</button><button data-field="ClearMask" data-tip="{{modifier.apply_this_effect_to_the_entire_selected}}">{{modifier.remove_mask}}</button></div>
+            </template>
+            <div id="fxMaskControls" class="mask-controls"></div>
+            <button id="fxSam" type="button" class="sam-launch" data-tip="{{sam.open_tip}}">
+              <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8m-6 0v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8"/></svg>
+              {{sam.open}}
+            </button>
+            <button id="fxTrackMask" data-tip="{{modifier.track_from_this_frame_toward_both_ends}}">{{modifier.track_both_ways}}</button>
+          </div>
+          </div>
+        </div>
+        <div class="fx-section" id="fxAnimation">
+          <div class="fx-row"><h3 id="fxKeysTitle" data-tip="{{modifier.select_a_parameter_click_a_frame_label}}">{{modifier.keyframes}}</h3>
+            <label data-tip="{{modifier.show_the_selected_parameter_curve_above_the}}"><input type="checkbox" id="fxExpanded"> {{modifier.graph}}</label>
+          </div>
+          <div id="fxCurveTools">
+            <label data-tip="{{modifier.key_counts_are_shown_in_parentheses_drag}}">{{modifier.parameter}} <select id="fxCurveField"></select></label>
+            <div id="fxList"></div>
+            <div id="fxCurvePanel" hidden>
+              <div id="fxReduce" hidden>
+                <label data-tip="{{modifier.maximum_deviation_at_any_frame_measured_in}}">{{modifier.tolerance}} <input id="fxTolerance" type="number" step="any" min="0" required value="0"> <span id="fxReduceUnit"></span></label>
+                <button id="fxPreviewPlan" data-tip="{{modifier.compare_to_the_current_curve_without_changing}}">{{modifier.compare_simplification}}</button>
+                <output id="fxPlanStatus" role="status"></output>
+                <button id="fxUsePlan" hidden data-tip="{{modifier.replace_the_draft_keys_for_this_parameter}}">{{modifier.simplify_keys}}</button>
+              </div>
+            </div>
+          </div>
+          <label id="fxEaseGroup" data-tip="{{modifier.change_interpolation_for_all_parameters_keyed_on}}">{{modifier.shared_interpolation_at_current_frame}}<select id="fxEase"></select></label>
+          <button id="fxCopy" data-tip="{{modifier.replace_all_keys_with_the_current_values}}">{{modifier.keep_one_key_for_the_range}}</button>
+        </div>
+      </section>
+    </div>
+  </div>
+  <div id="fxTransport" hidden>
+    <div class="fx-playback" role="group" aria-label="{{modifier.preview_range}}">
+      <button id="fxPlay" aria-label="{{modifier.play}}"><svg viewBox="0 0 24 24" aria-hidden="true"><path class="play-icon" fill="currentColor" d="M6 3.8 20 12 6 20.2Z"/><path class="pause-icon" fill="currentColor" d="M5 4h5v16H5zm9 0h5v16h-5z"/></svg></button>
+      <button id="fxLoop" aria-label="{{modifier.loop_range}}" aria-pressed="true"><svg viewBox="0 0 20 20" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 9V8a3 3 0 0 1 3-3h11l-3-3m3 3-3 3M17 11v1a3 3 0 0 1-3 3H3l3 3m-3-3 3-3"/></svg></button>
+    </div>
+    <div id="fxSeek">
+    <div id="fxRail">
+      <div id="fxRuler" aria-hidden="true"></div>
+      <div id="fxDots" role="group" aria-label="{{modifier.range_keys}}"></div>
+      <div id="fxGraph" hidden></div>
+      <div id="fxFrames" role="group" aria-label="{{modifier.range_frames}}" aria-description="{{modifier.drag_to_scrub_frames_shift_drag_to}}"></div>
+    </div>
+    </div>
+  </div>
+  <output id="fxStatus" role="status"></output>
+  <div id="fxKeyMenu" class="timeline-menu" popover="auto" aria-label="{{modifier.key_and_effect_actions}}"></div>
+</dialog>
+<div class="transport">
+<button popovertarget="viewOptions" id="viewOptionsButton" data-tip="{{timeline.choose_what_the_timeline_shows_this_leaves}}">{{timeline.timeline_view}}</button>
+<div id="viewOptions" popover><h3>{{timeline.timeline_display}}</h3>
+<fieldset><legend>{{timeline.edit}}</legend>
+<label data-tip="{{timeline.show_effect_brackets_and_icons_for_single}}"><input type="checkbox" id="showEffects" checked> {{inspector.modifiers}}</label>
+<div class="view-nested">
+<label data-tip="{{timeline.show_each_parameter_s_start_turning_points}}"><input type="checkbox" id="showDetails"> {{timeline.detailed_header}}</label>
+<label data-tip="{{timeline.when_to_show_keys_below_the_bracket}}">{{modifier.keyframes}} <select id="curveVisibility" aria-label="{{timeline.group_keys}}"><option value="always">{{timeline.always}}</option><option value="selected" selected>{{timeline.when_selected}}</option><option value="never">{{timeline.never}}</option></select></label>
+<label data-tip="{{timeline.compact_shows_diamonds_expanded_shows_graphs_this}}">{{timeline.format}} <select id="curveView" aria-label="{{timeline.key_display}}"><option value="short">{{timeline.compact}}</option><option value="expanded">{{timeline.expanded}}</option></select></label>
+</div>
+<label data-tip="{{timeline.show_timing_brackets_and_arrows_source_frames}}"><input type="checkbox" id="showTiming" checked> {{timing.timing}}</label>
+<label data-tip="{{timeline.keep_modifier_and_timing_group_outlines_visible}}"><input type="checkbox" id="showContours" checked> {{timeline.always_show_outlines}}</label>
+</fieldset>
+<fieldset><legend>{{timeline.assessments_and_notes}}</legend>
+<label data-tip="{{timeline.show_points_and_ranges_on_the_timeline}}"><input type="checkbox" id="showMarkers" checked> {{studio.markers}}</label>
+<label data-tip="{{timeline.quality_row_and_colored_indicators_below_frames}}"><input type="checkbox" id="showGrades" checked> {{timeline.ai_assessments}}</label>
+<label data-tip="{{timeline.review_the_image_again_after_the_visible}}"><input type="checkbox" id="showStale" checked> {{timeline.outdated_ai_assessments}}</label>
+<label data-tip="{{timeline.show_note_icons_on_frames_notes_stay}}"><input type="checkbox" id="showNotes" checked> {{timeline.comments}}</label>
+</fieldset>
+<fieldset><legend>{{timeline.technical_metrics}}</legend>
+<label data-tip="{{timeline.ranges_opencv_suggests_removing}}"><input type="checkbox" id="showCuts" checked> {{timeline.suggested_cuts}}</label>
+<label data-tip="{{timeline.show_possible_issues_found_by_technical_analysis}}"><input type="checkbox" id="showFindings" checked> {{timeline.cv_findings}}</label>
+<label data-tip="{{timeline.choose_rows_to_show_under_the_tracks}}"><input id="metricsExpanded" type="checkbox"> {{timeline.cv_metrics}}</label>
+<div id="metricChoices" class="view-nested"></div>
+<button id="openMethods" data-tip="{{timeline.configure_measurements_for_cv_rows_frame_details}}">{{timeline.configure_measurements}}</button></fieldset>
+<fieldset id="traceOptions"><legend>{{timeline.graphs_above_frames}}</legend>
+<label data-tip="{{timeline.show_the_selected_graphs_for_visible_frames}}"><input type="checkbox" id="traceRun"> {{timeline.show_graphs}}</label>
+<div id="traceChoices" class="view-nested"></div>
+<label data-tip="{{timeline.show_values_over_dashed_joins_indicates_the}}"><input type="checkbox" id="traceJoinValues" checked> {{timeline.values_at_joins}}</label>
+<output id="traceState" role="status"></output></fieldset></div>
+<div class="lane-toolbar" aria-label="{{timeline.tracks_and_groups}}"><button id="laneAdd">{{timeline.add_track}}</button><button id="bindFrames" data-tip="{{timeline.group_frames_ctrl_g}}">{{timeline.group}}</button><button id="unbindFrames" data-tip="{{timeline.ungroup_frames_ctrl_u}}">{{timeline.ungroup}}</button><button id="hidePicked" data-tip="{{timeline.disable_selected_cells_on_their_tracks}}">{{timeline.hide_selected}}</button><button id="showPicked" data-tip="{{timeline.enable_selected_cells_on_their_tracks}}">{{timeline.show_selected}}</button><button id="laneUp" aria-label="{{timeline.move_up}}" data-tip="{{timeline.move_selection_to_the_track_above}}">↑</button><button id="laneDown" aria-label="{{timeline.move_down}}" data-tip="{{timeline.move_selection_to_the_track_below}}">↓</button><button id="createTiming" data-tip="{{timeline.select_adjacent_frames_on_one_track}}">{{timing.group_timing_2}}</button><output id="timingStatus" role="status"></output><output id="pickedCount"></output></div>
+<button id="compareFrames" type="button" aria-haspopup="dialog" data-tip="{{timeline.ctrl_click_two_frames_or_compare_the}}" disabled>{{inspector.compare_frames}}</button>
+<div class="transport-playback">
+<button id="play" data-alternate="{{layer.pause}}" disabled>{{modifier.play}}</button><button id="groupLoop" aria-pressed="false" data-tip="{{timeline.repeat_only_visible_frames_in_bracket_order}}" hidden>{{timeline.repeat_group}}</button><button id="prevFrame" aria-label="{{timeline.previous_frame}}">←</button><strong id="position">{{timeline.frames}}</strong><button id="nextFrame" aria-label="{{timeline.next_frame}}">→</button><output id="clock"></output><output id="frameTime"></output>
+</div>
+</div>
+<div id="frameMenu" class="timeline-menu" popover="auto"></div><div id="braceMenu" class="timeline-menu" popover="auto"></div>
+<div id="markerMenu" class="timeline-menu" popover="auto" aria-label="{{timeline.frame_markers}}"></div>
+<p id="playInfo" role="status"></p></div>
+<div id="studioTip" role="tooltip" popover="manual"></div></div>
+<p id="error" role="alert" hidden></p>
+<dialog id="boundaryPair" aria-labelledby="pairTitle">
+  <div id="pairEditor">
+    <div class="dialoghead inspector-head">
+      <h2 id="pairTitle" tabindex="-1">{{help.frame_comparison}}</h2>
+      <div class="inspector-actions">
+        <button id="closeBoundary" class="dialog-close" type="button" aria-label="{{settings.close}}" data-tip="{{timing.close_window}}"></button>
+      </div>
+    </div>
+    <div class="pair-workspace">
+      <div class="pair-preview">
+        <div id="pairStage">
+          <div id="boundaryImages"></div><div id="pairArt" hidden></div><canvas id="pairCanvas" hidden></canvas>
+          <div id="pairSurface" hidden>
+            <div class="pair-half"></div><div class="pair-half"></div>
+          </div>
+        </div>
+        <output id="pairStatus" role="status"></output>
+      </div>
+      <div id="pairTools">
+        <section aria-label="{{compare.display}}">
+          <div id="pairContext" hidden></div>
+          <div class="pair-commands">
+            <h3>{{compare.display}}</h3>
+<button id="pairMotion" data-tip="{{compare.preview_frame_b_with_its_neighbors_and}}">{{compare.replacement_in_motion}}</button>
+            <button id="pairZoom" data-tip="{{compare.zoom_around_the_pointer_both_views_move}}" aria-label="{{compare.comparison_zoom}}">1×</button>
+          </div>
+          <div id="pairMethods" role="group" aria-label="{{compare.comparison_method}}">
+            <button data-view="side">{{compare.side_by_side}}</button><button data-view="split">{{compare.divider}}</button>
+            <button data-view="delta">{{compare.rgb_difference}}</button><button data-view="residual">{{compare.rgb_residual}}</button>
+            <button data-view="light">{{compare.brightness}}</button><button data-view="chroma">{{compare.chroma}}</button><button data-view="edges">{{compare.edges}}</button>
+            <button data-view="flow">{{compare.motion}}</button><button data-view="prediction">{{compare.prediction}}</button>
+          </div>
+          <label id="pairContourRow" hidden data-tip="{{compare.temporarily_show_or_hide_guides_in_this}}"><input type="checkbox" id="pairContour"> {{compare.guides}}</label>
+          <div id="pairNotice" role="status" hidden>
+            <strong>{{compare.prediction_unavailable}}</strong>
+            <p></p>
+          </div>
+          <div id="pairBackdrop" hidden>
+            <label for="pairOpacity">{{compare.background}}</label>
+            <input id="pairOpacity" type="range" min="0" max="100" value="65" aria-label="{{compare.background_opacity}}" data-tip="{{compare.at_0_only_analysis_marks_are_visible}}">
+            <output id="pairAmount" for="pairOpacity">65%</output>
+            <label data-tip="{{compare.desaturate_the_background_only}}"><input id="pairGray" type="checkbox"> {{compare.b_w}}</label>
+          </div>
+          <div id="pairThreshold" class="compare-threshold" hidden></div>
+          <div id="pairHeatTools" hidden>
+            <label data-tip="{{compare.yellow_indicates_a_small_difference_above_the}}"><input id="pairHeat" type="checkbox" checked> {{compare.heat_map}}</label>
+            <div id="pairLegend" data-tip="{{compare.scale_limits_in_rgb_levels_values_above}}"><span></span><i></i><span></span></div>
+          </div>
+          <div id="pairReadout" aria-live="polite"></div>
+          <label id="pairUncertain" hidden data-tip="{{compare.purple_shows_where_details_could_not_be}}"><input type="checkbox" id="pairMask"> {{compare.show_unreliable_regions}}</label>
+        </section>
+      </div>
+      <div id="pairSame" role="status" hidden>
+      </div>
+    </div>
+    <div id="pairTimelines">
+      <header class="pair-commands" role="group" aria-label="{{compare.frame_a_and_b_actions}}">
+        <button id="pairLayers" hidden data-tip="{{compare.compare_the_selected_and_adjacent_tracks_at}}">{{compare.tracks}}</button>
+        <button id="pairOriginal" data-tip="{{compare.show_the_source_for_b_s_position}}">{{compare.source_and_edit}}</button>
+        <button id="pairSwap" data-tip="{{compare.swap_frames_a_and_b_including_the}}">{{compare.swap}}</button>
+      </header>
+      <div id="pairA"></div>
+      <div id="pairB"></div>
+    </div>
+  </div>
+</dialog>
+<dialog id="frameSettings" aria-labelledby="settingsHeading">
+<div class="dialoghead inspector-head">
+  <h2 id="settingsHeading">{{compare.frame_settings}}</h2>
+  <nav class="editor-modes" aria-label="{{modifier.mode}}"></nav>
+  <div class="inspector-actions">
+    <button id="patchBack" class="inspector-back" hidden data-tip="{{compare.return_to_modifiers_without_saving_the_mask}}">{{modifier.back}}</button>
+    <button id="closeSettings" class="dialog-close" type="button" aria-label="{{settings.close}}" data-tip="{{modifier.close_without_applying_changes}}"></button>
+  </div>
+</div>
+<div class="frame-inspector">
+<figure class="settings-preview">
+<div id="homeStage"><div id="homeSurface"><canvas id="patchCanvas" aria-label="{{compare.frame_preview}}"></canvas>
+<canvas id="patchContour" class="edit-guides" aria-hidden="true" hidden></canvas>
+<canvas class="before-guides" aria-hidden="true"></canvas>
+<div id="homeBox" class="crop-box" hidden></div></div></div>
+<figcaption id="settingsPreviewLabel" aria-live="polite"></figcaption></figure>
+<section class="settings-info"><div id="modifierHome">
+<div class="modifier-library">
+<div class="modifier-library-head">
+<div class="settings-heading"><h3 data-tip="{{compare.effects_affecting_this_frame_each_effect_shows}}">{{inspector.modifiers}}</h3><small id="modRange"></small></div>
+<div class="modifier-tabs" id="modTabs" role="group" aria-label="{{compare.frame_modifiers}}"></div>
+</div>
+<div id="modApplied">
+<label id="homeCrop" hidden data-tip="{{compare.show_the_source_frame_and_edit_transform}}"><input type="checkbox" id="homeFraming"> {{modifier.show_transform_box}}</label>
+<div id="stackClipboard"></div><div id="modStack"></div>
+</div>
+<div id="modCatalog" hidden><div id="modCards"></div><div id="modMaskTargets" hidden></div></div>
+<div id="modRemoveMenu" class="timeline-menu" popover="auto" aria-label="{{layer.remove_modifier}}"></div>
+</div>
+<details id="layerDetails"><summary>{{layer.tracks_and_comments}}</summary><div id="settingsList"></div></details>
+<details><summary>{{layer.source_and_analysis}}</summary><p id="settingsFacts"></p></details></div>
+<div id="patchSettings" hidden>
+<div class="settings-heading"><strong id="patchHeading"></strong></div>
+<details id="patchSource"><summary>{{layer.layer_image}}</summary><div class="patch-controls"><label>{{timing.source}}<select id="patchArt"></select></label><label id="patchSourceIndex" hidden>{{layer.video_frame}} <input id="patchSourceFrame" type="number" min="1" step="1" value="1"></label><label class="upload">{{layer.upload_image}}<input type="file" accept="image/*" id="patchUpload" hidden></label></div></details>
+<div class="patch-shape" role="group" aria-labelledby="patchShapeTitle">
+  <div class="patch-controls"><strong id="patchShapeTitle" tabindex="0" data-tip="{{layer.place_points_around_the_detail_and_click}}">{{modifier.contour}}</strong><label><input type="checkbox" id="patchGuides" data-tip="{{layer.only_changes_preview_guides_the_mask_remains}}" checked> {{layer.show_contour}}</label></div>
+  <div id="patchMaskControls" class="mask-controls"></div>
+  <button id="patchSam" type="button" class="sam-launch" data-tip="{{sam.open_tip}}">
+    <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M8 3h8m-6 0v7L4 19q-1 2 2 2h12q3 0 2-2l-6-9V3M8 14h8"/></svg>
+    {{sam.open}}
+  </button>
+</div>
+<div class="patch-sliders"><label for="patchOpacity" data-tip="{{layer.opacity_of_the_complete_overlay_including_its}}">{{layer.opacity}}</label><input id="patchOpacity" type="range" min="0" max="100" value="100"><output id="opacityValue" for="patchOpacity"></output></div>
+<label class="patch-note">{{layer.mask_comment}}<textarea id="patchNote" maxlength="2000" rows="2"></textarea></label>
+<p id="patchStatus" aria-live="polite"></p><div class="patch-controls"><button id="patchSave">{{layer.save_mask}}</button><button id="patchRemove">{{layer.remove_overlay}}</button></div>
+</div></section></div></dialog>
+<dialog id="samLab" aria-labelledby="samTitle">
+  <div class="dialoghead inspector-head">
+    <div class="mode-title"><h2 id="samTitle">{{sam.open}}</h2><small id="samCurrent"></small></div>
+    <div class="inspector-actions">
+      <button id="samUse" disabled>{{sam.draft}}</button>
+      <button id="samClose" class="dialog-close" aria-label="{{sam.close}}" data-tip="{{sam.close}}"></button>
+    </div>
+  </div>
+  <div class="fx-edit">
+    <div id="samStage">
+      <canvas id="samCanvas" aria-label="{{sam.canvas}}" tabindex="0"></canvas>
+      <output id="samFrameStatus" role="status"></output>
+    </div>
+    <section class="sam-inspector">
+      <div class="sam-block">
+        <h3 data-tip="{{sam.guide_tip}}">{{sam.prompt}}</h3>
+        <div id="samTools" role="group" aria-label="{{sam.prompt}}">
+          <button data-tool="positive" data-tip="{{sam.include_tip}}" aria-pressed="true">{{sam.include}}</button>
+          <button data-tool="negative" data-tip="{{sam.exclude_tip}}" aria-pressed="false">{{sam.exclude}}</button>
+          <button data-tool="box" data-tip="{{sam.box_tip}}" aria-pressed="false">{{sam.box}}</button>
+        </div>
+        <small id="samHint" data-tip="{{sam.remove}}">{{sam.hint}}</small>
+        <div class="sam-row">
+          <span id="samPoints"></span>
+          <button id="samClear" data-tip="{{sam.clear_tip}}">{{sam.clear}}</button>
+        </div>
+      </div>
+      <div class="sam-block">
+        <h3 id="samScopeTitle" data-tip="{{sam.scope_tip}}">{{sam.scope}}</h3>
+        <select id="samScope" aria-labelledby="samScopeTitle" data-tip="{{sam.scope_tip}}">
+          <option value="track">{{sam.track}}</option>
+          <option value="static">{{sam.static}}</option>
+        </select>
+        <small id="samLimit" hidden></small>
+        <button id="samRun" data-tip="{{sam.run_tip}}">{{sam.run}}</button>
+        <output id="samProgress" role="status"></output>
+      </div>
+      <div class="sam-block">
+        <h3 data-tip="{{sam.review_tip}}">{{sam.review}}</h3>
+        <div class="sam-row">
+          <label data-tip="{{sam.visible_tip}}"><input type="checkbox" id="samVisible" checked> {{sam.visible}}</label>
+          <label data-tip="{{sam.guides_tip}}"><input type="checkbox" id="samGuides" checked> {{sam.guides}}</label>
+        </div>
+        <label data-tip="{{sam.simple_tip}}"><input type="checkbox" id="samSimple" checked disabled> {{sam.simple}}</label>
+        <small id="samDescription">{{sam.one}}</small>
+        <div id="samWarnings" hidden></div>
+      </div>
+    </section>
+  </div>
+  <div id="samTransport">
+    <div class="fx-playback" role="group" aria-label="{{sam.moving}}">
+      <button id="samPlay" aria-label="{{sam.play}}"></button>
+      <button id="samLoop" aria-label="{{sam.loop}}"></button>
+    </div>
+    <div id="samRail" class="pair-rail" role="group" aria-label="{{sam.strip}}"></div>
+  </div>
+</dialog>
+<dialog id="commentDialog" aria-labelledby="commentTitle">
+<h2 id="commentTitle">{{help.frame_comment}}</h2>
+<textarea id="commentText" aria-label="{{layer.edit_comment}}" maxlength="2000" rows="5" placeholder="{{layer.what_changed_and_why}}"></textarea>
+<p id="commentError" role="alert"></p>
+<form method="dialog" class="dialoghead"><button type="button" id="saveComment">{{settings.save}}</button><button>{{studio.cancel}}</button></form></dialog>
+<dialog id="colorDialog" aria-labelledby="colorHeading">
+<div class="dialoghead"><h2 id="colorHeading">{{inspector.transition_color}}</h2><button id="colorClose" class="dialog-close" type="button" aria-label="{{settings.close}}" data-tip="{{timing.close_window}}"></button></div>
+<p id="colorStatus" role="status"></p>
+<section id="colorReview" hidden>
+<canvas id="colorCanvas" aria-label="{{layer.join_preview}}"></canvas>
+<div class="color-controls"><select id="colorEdge" aria-label="{{layer.boundary_to_repeat}}"><option value="0">{{layer.start_of_range}}</option><option value="1">{{layer.end_of_range}}</option></select>
+<button id="colorPlay">{{layer.pause}}</button><button id="colorBefore" aria-pressed="true">{{layer.before}}</button><button id="colorAfter" aria-pressed="false">{{layer.after}}</button><output id="colorFrame"></output></div>
+<p id="colorEvidence"></p><button id="colorApply">{{layer.apply_to_selection}}</button>
+</section></dialog>
+<script defer src="/transition-color.js"></script>
+<dialog id="drawingDialog" aria-labelledby="drawingTitle">
+<div class="dialoghead inspector-head"><h2 id="drawingTitle">{{layer.region_tracking}}</h2><div class="inspector-actions"><button class="inspector-back" id="drawingReturn" hidden data-tip="{{layer.return_to_the_previous_window}}">{{modifier.back}}</button><button id="drawingClose" class="dialog-close" type="button" aria-label="{{settings.close}}" data-tip="{{timing.close_window}}"></button></div></div>
+<output id="drawingStatus" role="status"></output>
+<div id="drawingBody" hidden><div class="drawing-layout">
+<div class="drawing-stage"><canvas id="drawingCanvas" aria-label="{{layer.select_a_rectangle_on_the_image}}"></canvas></div>
+<section class="drawing-panel"><h3 id="drawingTarget"></h3>
+<output id="drawingPosition"></output>
+<label>{{layer.neighbors_on_each_side}} <select id="drawingRadius"><option>1</option><option selected>3</option><option>6</option><option>12</option></select></label>
+<div id="replacementControls">
+<h3>{{layer.compare_replacement}}</h3><div class="drawing-controls"><button id="drawingA" aria-pressed="true">{{layer.original}}</button><button id="drawingB" aria-pressed="false">{{layer.replacement}}</button><button id="drawingLoad">{{layer.try_image}}</button><input id="drawingFile" type="file" accept="image/*" hidden></div><output id="drawingVariant"></output>
+</div><div id="regionControls">
+<h3 data-tip="{{layer.drag_around_the_detail_in_the_selected}}">{{layer.frame_region}}</h3>
+<div class="drawing-controls"><button id="drawingMeasure">{{layer.measure_edited_result}}</button><button id="drawingZoom" aria-pressed="false">{{layer.zoom_to_region}}</button><button id="drawingReset">{{review.reset_region}}</button></div>
+<div id="drawingOverlays" hidden><label><input type="checkbox" id="drawingBox" checked> {{review.finding_bounds}}</label> <label data-tip="{{review.areas_without_reliable_matches_between_frames_changes}}"><input type="checkbox" id="drawingMask"> {{review.unmatched_areas}}</label><output id="drawingMaskStatus" role="status"></output></div>
+<output id="drawingStats" role="status"></output><div id="drawingTable"></div>
+</div></section></div></div>
+<div id="drawingTransport" hidden><div class="fx-playback"><button id="drawingPlay" aria-label="{{modifier.play}}"></button><button id="drawingLoop" aria-label="{{modifier.loop_range}}"></button></div><div class="pair-rail" id="drawingRail"></div></div></dialog>
+<script defer src="/drawing-review.js"></script>
+<dialog id="pixelDialog" aria-labelledby="pixelTitle">
+<div class="dialoghead inspector-head"><h2 id="pixelTitle">{{review.pixel_brightness_check}}</h2><div class="inspector-actions"><button id="pixelClose" class="dialog-close" type="button" aria-label="{{settings.close}}" data-tip="{{timing.close_window}}"></button></div></div>
+<p id="pixelStatus" role="status"></p>
+<div class="drawing-controls"><label>{{review.brightness_threshold}} <input type="number" id="pixelPercent" min="0.1" max="100" step="0.1" value="5"></label><button id="pixelRun" data-tip="{{review.check_brightness_changes_using_this_threshold_and}}">{{review.recalculate_brightness}}</button></div>
+<div id="pixelResults" hidden><div class="drawing-layout"><div class="drawing-stage"><canvas id="pixelCanvas" aria-label="{{review.brightness_changes_in_the_selected_frame}}"></canvas></div>
+<section><label>{{history.show}} <select id="pixelFilter"><option value="seams">{{review.joins_and_loop}}</option><option value="top">{{review.review_priority}}</option><option value="flags">{{review.flagged_transitions}}</option><option value="all">{{review.all_transitions}}</option></select></label>
+<p><label>{{review.transition}} <select id="pixelPairs"></select></label></p><div class="drawing-controls"><button id="pixelPrev">{{timeline.previous_frame}}</button><button id="pixelNext">{{review.current_frame}}</button><button id="pixelJump">{{review.go_to_timeline}}</button></div>
+<div class="drawing-controls"><label><input type="checkbox" id="pixelBoxes" checked> {{review.finding_outlines}}</label><label data-tip="{{review.pixels_without_a_reliable_match_in_the}}"><input type="checkbox" id="pixelMask"> {{review.unmatched_areas}}</label></div>
+<div class="drawing-controls"><label>{{modifier.region}} <select id="pixelRegion"></select></label><button id="pixelLoop">{{review.replay_region}}</button></div>
+<p>{{review.click_a_box_for_a_magnified_replay}}</p>
+<output id="pixelDetails"></output><p>{{review.a_yellow_box_marks_brightening_a_blue}}</p></section></div></div></dialog>
+<script defer src="/pixel-audit.js"></script>
+<dialog id="curveDialog" aria-labelledby="curveTitle">
+<div class="dialoghead inspector-head"><h2 id="curveTitle">{{review.ffmpeg_tone_curves}}</h2>
+  <div class="inspector-actions">
+    <button id="curveBack" class="inspector-back" hidden data-tip="{{review.return_to_modifiers_without_applying_curves}}">{{modifier.back}}</button>
+    <button id="curveClose" class="dialog-close" type="button" aria-label="{{settings.close}}" data-tip="{{modifier.close_without_applying_changes}}"></button>
+  </div>
+</div>
+<p id="curveStatus" role="status"></p>
+<section id="curveControls" hidden><div class="drawing-layout">
+<div><div id="curveStage" class="drawing-stage"><div id="curveSurface"><img id="curveImage" alt="{{review.tone_curve_preview}}"></div></div></div>
+<div><label>{{review.channel}} <select id="curveChannel"><option value="master">{{review.master_curve}}</option><option value="red">{{review.red}}</option><option value="green">{{review.green}}</option><option value="blue">{{review.blue}}</option></select></label>
+<dl class="frame-fields" id="curvePoints"></dl>
+<div class="drawing-controls"><button id="curveClear">{{review.reset_all_channels}}</button></div>
+<p>{{review.input_levels_are_64_128_and_192}}</p>
+<button id="curveApply">{{review.apply_to_range}}</button></div></div></section></dialog>
+<script defer src="/tone-curves.js"></script>
+<noscript>{{review.enable_javascript_to_view_the_video_and}}</noscript>
+</main></body></html>

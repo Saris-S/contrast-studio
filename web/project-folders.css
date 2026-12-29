@@ -1,0 +1,74 @@
+#projectSelect,#projectPath,#projectMenu .catalog-head,#projectMenu .catalog-heading,
+#projectMenu .catalog-fold,#projectMenu .catalog-item,#newFolder,#folderActions,#folderNameField{
+  display:flex;align-items:center;gap:7px;min-width:0;
+}
+#projectSelect{
+  flex:1;padding:0 9px;height:36px;font:600 15px var(--font);color:var(--ink);
+  justify-content:space-between;text-align:left;background:var(--surface);border-color:var(--line);
+}
+#inspector:has(#projectMenu:popover-open) #projectSelect{border-color:var(--accent)}
+#projectSelect>svg,#projectPath>svg{flex:none}
+#projectPath .catalog-parent{flex-shrink:0;max-width:35%;color:var(--accent)}
+#projectPath svg,#projectPath .catalog-separator{color:var(--accent)}
+.catalog-parent,.catalog-title{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#projectMenu{
+  position:fixed;inset:auto;margin:0;padding:9px;overflow:auto;scrollbar-width:thin;
+  background:#182029;color:var(--ink);border:1px solid #495d70;border-radius:8px;
+  box-shadow:0 10px 28px #0008;font:14px/1.35 var(--font);
+}
+#projectMenu:popover-open{display:flex;flex-direction:column;gap:8px}
+#projectMenu[aria-busy]{cursor:progress}
+#projectMenu>:not(#projectTree){flex:none}
+#projectMenu .catalog-head{justify-content:space-between;min-height:30px}
+#projectMenu .catalog-head strong{font-size:15px}
+#projectMenu svg{width:17px;height:17px;flex:none;stroke:currentColor;fill:none;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;pointer-events:none}
+#projectMenu button{border-radius:5px;font:600 13px var(--font);padding:5px 8px;min-height:30px}
+#projectMenu button:hover:enabled{color:white;background:#2c3946;border-color:#587087}
+#projectMenu #newFolder{color:var(--accent)}
+#projectMenu input:not([type=checkbox]){width:100%;font:14px var(--font);height:32px}
+#folderNameField,#folderCount,#projectMenu .catalog-size{color:var(--muted);font-size:13px}
+#projectTree{min-height:44px;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+#projectMenu .catalog-folder{border:1px solid transparent;border-radius:6px;min-width:0}
+#projectMenu .catalog-folder:has(.catalog-heading){border-color:#344352;background:#151c24}
+#projectMenu .catalog-folder+.catalog-folder{margin-top:7px}
+#projectMenu .catalog-heading{position:sticky;top:0;background:#202d39;border-radius:5px;padding:2px;gap:3px}
+#projectMenu .catalog-fold,#projectMenu .catalog-edit,#projectMenu .catalog-item{
+  border:1px solid transparent;background:transparent;text-align:left;min-width:0;
+}
+#projectMenu .catalog-fold{flex:1;padding:3px 6px 3px 3px;color:var(--accent);font-size:14px}
+#projectMenu .catalog-fold svg:first-child{width:13px}
+#projectMenu .catalog-fold[aria-expanded=true] svg:first-child{transform:rotate(90deg)}
+#projectMenu .catalog-size{margin-left:auto;font-variant-numeric:tabular-nums}
+#projectMenu .catalog-edit{display:grid;place-items:center;flex:none;width:30px;padding:0;color:var(--muted)}
+#projectMenu .catalog-heading:has([aria-expanded=true]){border-radius:5px 5px 0 0}
+#projectMenu .catalog-children{padding:3px}
+#projectMenu .catalog-item{
+  width:100%;min-height:33px;padding:5px 7px;font:14px/1.35 var(--font);scroll-margin-top:36px;
+  cursor:pointer;color:var(--ink);border-radius:4px;user-select:none;
+}
+#projectMenu .catalog-item:hover{background:#243240;border-color:#42586c}
+#projectMenu .catalog-item svg{color:#92a7bb;width:16px}
+#projectMenu .catalog-item .catalog-title{flex:1}
+#projectMenu .catalog-item input{margin:0;accent-color:#87ddce}
+#projectMenu .catalog-item[aria-current=true],#projectMenu .catalog-item:has(:checked){
+  background:#203c3c;border-color:#42786f;color:#a6eee0;
+}
+#projectMenu .catalog-item[aria-current=true] svg,#projectMenu .catalog-item:has(:checked) svg{color:inherit}
+#projectMenu .catalog-item:focus-visible,#projectMenu .catalog-item:has(:focus-visible){outline:2px solid var(--accent);outline-offset:-2px}
+#projectMenu .catalog-folder.drop-folder{border-color:#82dccb;box-shadow:inset 0 0 0 1px #82dccb}
+#projectMenu .catalog-item.moving-project{opacity:.55;cursor:grabbing}
+#projectMenu .drop-folder .catalog-heading{background:#244a46}
+#projectMenu .catalog-empty{font-size:13px;color:var(--muted);padding:8px}
+#folderActions{justify-content:flex-end;gap:5px;border-top:1px solid var(--line);padding-top:8px;flex-wrap:wrap}
+#projectMenu #saveFolder{background:#21413e;color:#b5eee5;border-color:#509788}
+#projectMenu #saveFolder:hover:enabled{background:#2b554f}
+#projectMenu #deleteFolder{margin-right:auto}
+#projectMenu #deleteFolder,#projectMenu #saveFolder.remove{color:#ffb5a6;background:#372929;border-color:#68453f}
+#projectMenu #deleteFolder:hover,#projectMenu #saveFolder.remove:hover{background:#503532}
+#folderRemoval,#folderError{overflow-wrap:anywhere}
+#folderRemoval p{margin-top:8px;color:var(--muted)}
+#folderError{color:var(--warn)}
+#projectFolder{max-width:70%}
+@container (max-width:340px){
+  #projectMenu #folderActions button{padding-inline:5px;font-size:12px}
+}

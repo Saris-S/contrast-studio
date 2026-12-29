@@ -1,0 +1,53 @@
+.bracket-curves{height:calc(100% - 30px);overflow-x:hidden;overflow-y:auto;scroll-snap-type:y mandatory;scrollbar-width:thin;scrollbar-color:#506673 #121921}
+.bracket-curves .key-plot{scroll-snap-align:start}
+.key-plot{position:relative;overflow:hidden;height:var(--curve-height);color:var(--fx,#8ce5ce);--plot-bg:#1c2124;background:var(--plot-bg);box-shadow:inset 0 1px #98b3ca27;user-select:none;cursor:pointer}
+.key-graph{position:absolute;inset:17px 0}
+.key-midline{position:absolute;inset:50% 0 auto;transform:translateY(-50%);display:flex;align-items:center;pointer-events:none}
+.key-midline::before,.key-guide{border-top:1px dashed #adc1d36b}
+.key-midline::before{content:"";width:var(--gap-start,0)}
+.key-guide{flex:1}
+.key-graph svg{position:relative;display:block;width:100%;height:100%;overflow:visible}
+.key-graph path{fill:none;stroke:currentColor;stroke-width:1.75;vector-effect:non-scaling-stroke}
+.key-graph .key-proposal{stroke:#ffc675;stroke-dasharray:5 4;stroke-width:2.5}
+.key-name,.key-bound{pointer-events:none;color:inherit;position:absolute;left:4px;padding:1px 4px;max-width:calc(100% - 8px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;border-radius:3px;background:#0f1820bb;font:11px var(--font);font-variant-numeric:tabular-nums}
+.key-name{top:1px;padding:0 4px;left:50%;transform:translateX(-50%);max-width:calc(100% - 88px);line-height:14px}
+.key-discrete .key-name{max-width:95%}
+.key-bound{left:3px;padding:0 2px;background:var(--plot-bg);color:#c3d3de;font-size:10px;line-height:12px}
+.key-bound.high{bottom:100%}
+.key-bound.low{top:100%}
+.key-bound.middle{position:static;flex:none;margin-inline:3px}
+.key-midline{z-index:1}
+@container effect (max-width:119px){.bracket-curves .key-name{display:none}}
+@container effect (max-width:40px){.bracket-curves .key-bound{left:0;padding:0;font-size:9px}}
+.curve-reading{position:fixed;inset:auto;margin:0;padding:4px 7px;pointer-events:none;width:max-content;max-width:calc(100vw - 10px);background:#101d28ee;color:var(--fx,#8ce5ce);border:1px solid color-mix(in srgb,currentColor 42%,transparent);border-radius:5px;font:12px/1.35 var(--font);font-variant-numeric:tabular-nums;box-shadow:0 2px 6px #0005}
+.curve-reading .metric-reading{background:transparent;gap:14px;padding:0}
+.curve-info{display:block;color:#baccd9;font-size:11px}
+#fxTrack .key-plot button.key-point,#fxDialog #fxGraph button.key-point{display:grid;place-items:center;position:absolute;transform:translate(-50%,-50%);width:14px;height:16px;min-width:0;min-height:0;padding:0;border:none;background:none;color:inherit;cursor:pointer;touch-action:none}
+.key-point::before{content:"";width:7px;height:7px;background:currentColor;transform:rotate(45deg);border:1px solid #111c26}
+#fxGraph .key-removed::before{background:#121c24;border:2px solid #ffc675}
+.key-point{z-index:2}
+.key-point:is(.key-near,:focus-visible)::before{background:color-mix(in srgb,currentColor 65%,white);border-color:currentColor;box-shadow:0 0 3px color-mix(in srgb,currentColor 48%,transparent)}
+#fxTrack .key-plot button.key-point{width:min(14px,var(--cell-width))}
+#fxGraph{grid-area:2/1;min-width:0}
+#fxGraph .key-plot{height:clamp(78px,13vh,130px);box-shadow:inset 0 0 0 1px #364954;border-radius:5px;cursor:crosshair;background-image:linear-gradient(to right,#46556370 1px,transparent 1px);background-size:calc(100% / var(--count)) 100%}
+#fxTransport{container-type:inline-size}
+#fxGraph .key-bound{font-size:11px;translate:var(--rail-scroll) 0}
+#fxGraph .key-name{left:calc(var(--rail-scroll) + 50cqw - 22px);font-size:12px;background:var(--plot-bg)}
+#fxGraph .key-point[data-current]::before{border-color:white;box-shadow:0 0 0 1px var(--fx)}
+#fxDialog #fxGraph button.key-point{width:20px;height:20px;cursor:move}
+#fxGraph .key-point::before{width:9px;height:9px}
+#fxGraph .key-graph::before,#fxDots::before{content:"";position:absolute;inset-block:-17px;left:var(--playhead);width:1px;background:var(--fx);pointer-events:none;opacity:.7}
+#fxDots::before{inset-block:0;left:var(--key-position)}
+#fxCurveTools,#fxCurvePanel,#fxReduce{display:grid;align-items:center;gap:8px;min-width:0}
+#fxCurveTools{background:#121c24;border:1px solid #354655;border-radius:6px;padding:8px;font-size:13px}
+#fxCurveTools label{display:flex;align-items:center;gap:6px}
+#fxCurveTools select{flex:1;min-width:0;width:0}
+#fxReduce{border-top:1px solid #354655;padding-top:8px;grid-template-columns:1fr auto}
+#fxReduce input{width:66px}
+#fxDialog #fxReduce button,#fxCurveField,#viewOptions :is(#curveView,#curveVisibility){padding:4px 6px;font-size:13px}
+#viewOptions :is(#curveView,#curveVisibility){width:133px;min-width:0;margin-left:auto;color:var(--ink);background:#222f3a;border:1px solid #405463;border-radius:5px}
+#viewOptions label:has(:is(#curveView,#curveVisibility)){display:grid;grid-template-columns:1fr 133px;gap:3px}
+#fxPlanStatus,#fxUsePlan{grid-column:1/-1}
+#fxPlanStatus{color:#ffce86;line-height:1.4}
+#fxPlanStatus:empty{display:none}
+@media(max-width:1120px){#fxReduce{grid-template-columns:1fr}}

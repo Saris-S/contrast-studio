@@ -1,0 +1,174 @@
+{
+  "crates": {
+    "alloc-stdlib-0.3.0": "alloc-stdlib.txt",
+    "plist-1.11.1": "plist.txt",
+    "selectors-0.41.0": "MPL-2.0.txt",
+    "webview2-com-0.39.1": "webview-rs.txt",
+    "webview2-com-sys-0.39.1": "webview-rs.txt",
+    "webview2-com-macros-0.8.1": "webview-rs.txt"
+  },
+  "components": {
+    "Microsoft WebView2 Loader 1.0.3800.47": [
+      "WebView2-license.txt",
+      "WebView2-NOTICE.txt"
+    ],
+    "NSIS 3.11 installer": [
+      "NSIS.txt"
+    ],
+    "LLVM-MinGW runtime 20261215": [
+      "LLVM.txt",
+      "mingw-w64-COPYING.txt",
+      "mingw-w64-AUTHORS.txt"
+    ],
+    "CPython / Tcl 8.6.15, Expat, zlib 1.3.1, zlib-ng 2.2.4": [
+      "Tcl.txt",
+      "Expat.txt",
+      "zlib-1.3.1.txt",
+      "zlib-ng.txt"
+    ],
+    "OpenSSL 3.5.7 and 4.1.1": [
+      "OpenSSL.txt"
+    ],
+    "Intel IPP 2026.1.0 in OpenCV": [
+      "IPP-EULA.rtf",
+      "IPP-notices.txt"
+    ],
+    "OpenCV 5.1.0 image libraries": [
+      "cv-CLAPACK.txt",
+      "cv-HarfBuzz.txt",
+      "cv-ITT.txt",
+      "cv-libjpeg-turbo.txt",
+      "cv-IJG.txt",
+      "cv-PNG.txt",
+      "cv-TIFF.txt",
+      "cv-WebP.txt",
+      "cv-OpenJPEG.txt",
+      "cv-protobuf.txt",
+      "cv-zlib.txt",
+      "cv-OpenCL.txt"
+    ]
+  },
+  "binaries": {
+    "WebView2Loader.dll": "86545b66cdb0603bc26b626fb9ad610cb6e71f28d468f5ea66df23b03dda96d5"
+  },
+  "files": {
+    "alloc-stdlib.txt": {
+      "sha256": "c0c56f26d9c051cac4d200c34c84e7ae9aaa853e01a982a1df08b09931e518ae",
+      "origin": "https://raw.githubusercontent.com/dropbox/rust-alloc-no-stdlib/0a81fd6928ea3b33c8cd484aa4575d50ffb98012/LICENSE"
+    },
+    "plist.txt": {
+      "sha256": "5b0ae40d1a35f7ae6591a28e44771240e6a88cb03a66c9189a45b9681639b466",
+      "origin": "https://raw.githubusercontent.com/ebarnard/rust-plist/7ad5514e5d033394ae796395e498ad45a14e3752/LICENCE"
+    },
+    "MPL-2.0.txt": {
+      "sha256": "fab3dd6bdab226f1c08630b1dd917e11fcb4ec5e1e020e2c16f83a0a13863e85",
+      "origin": "https://www.mozilla.org/media/MPL/2.0/index.815ca599c9df.txt"
+    },
+    "webview-rs.txt": {
+      "sha256": "0dcf41516e608bbcb6cdc5229feb7b86fe4a643b85e7df251133c93408fdac73",
+      "origin": "https://raw.githubusercontent.com/wravery/webview2-rs/edc2caf886175ccaebe86078c9cfe1ae2a187328/LICENSE",
+      "also": "https://raw.githubusercontent.com/wravery/webview2-rs/dffa41a8a46d3f5565eefbff2de57d38d399f158/LICENSE"
+    },
+    "WebView2-license.txt": {
+      "sha256": "0af8f1b807512aae39c2ac1aa4d0cae65cabecb6fd554b8439a5162a0d6eca55",
+      "origin": "https://api.nuget.org/v3-flatcontainer/microsoft.web.webview2/1.0.3800.47/microsoft.web.webview2.1.0.3800.47.nupkg"
+    },
+    "WebView2-NOTICE.txt": {
+      "sha256": "106423785c5b7eba0a8e61d1837f2132e9c828e20ad530f565d981c1df60dd90",
+      "origin": "https://api.nuget.org/v3-flatcontainer/microsoft.web.webview2/1.0.3800.47/microsoft.web.webview2.1.0.3800.47.nupkg"
+    },
+    "LLVM.txt": {
+      "sha256": "8d85c1057d742e597985c7d4e6320b015a9139385cff4cbae06ffc0ebe89afee",
+      "origin": "https://github.com/mstorsjo/llvm-mingw/releases/tag/20261215"
+    },
+    "NSIS.txt": {
+      "sha256": "e7dd514003ab96cb3ddccbc028fe5c795fccf57dc41f21cfb9d4dd16ead23bf5",
+      "origin": "https://sourceforge.net/projects/nsis/files/NSIS%203/3.11/nsis-3.11.zip/download"
+    },
+    "mingw-w64-COPYING.txt": {
+      "sha256": "99a69660981156c21336fdb5661f89341b013c94e4bf9e1c7467b4745718397f",
+      "origin": "https://raw.githubusercontent.com/mingw-w64/mingw-w64/6bbf64ca2c67b4571e8bd46024f6cdfe2f9c4875/COPYING"
+    },
+    "mingw-w64-AUTHORS.txt": {
+      "sha256": "8f308316e7a94b8410f871868bd3948f126526dc1775aeee97a0e365f9a0fd9f",
+      "origin": "https://raw.githubusercontent.com/mingw-w64/mingw-w64/6bbf64ca2c67b4571e8bd46024f6cdfe2f9c4875/AUTHORS"
+    },
+    "Tcl.txt": {
+      "sha256": "c0a69a2bfd757361ec7e6143973b103c90409316b49e9c88db26ad6388e79f16",
+      "origin": "https://raw.githubusercontent.com/tcltk/tcl/core-8-6-15/license.terms"
+    },
+    "Expat.txt": {
+      "sha256": "31b15de82aa19a845156169a17a5488bf597e561b2c318d159ed583139b25e87",
+      "origin": "https://raw.githubusercontent.com/python/cpython/v3.14.6/Modules/expat/COPYING"
+    },
+    "OpenSSL.txt": {
+      "sha256": "7d5450cb2d142651b8afa315b5f238efc805dad827d91ba367d8516bc9d49e7a",
+      "origin": "https://raw.githubusercontent.com/openssl/openssl/openssl-3.5.7/LICENSE.txt",
+      "also": "https://raw.githubusercontent.com/openssl/openssl/openssl-4.1.1/LICENSE.txt"
+    },
+    "zlib-1.3.1.txt": {
+      "sha256": "845efc77857d485d91fb3e0b884aaa929368c717ae8186b66fe1ed2495753243",
+      "origin": "https://raw.githubusercontent.com/madler/zlib/v1.3.1/LICENSE"
+    },
+    "zlib-ng.txt": {
+      "sha256": "6c9f0d975b41afaa34d22f55bb8986ce69e5cb7ad327cb2b28820cd425edf5ee",
+      "origin": "https://raw.githubusercontent.com/zlib-ng/zlib-ng/2.2.4/LICENSE.md"
+    },
+    "cv-CLAPACK.txt": {
+      "sha256": "d56bd4441b999b80c88df04faf0d8b3d7d3b2bd781cf91242c4188e8a6d0f8be",
+      "origin": "https://raw.githubusercontent.com/opencv/opencv/e4f78fbcf1a773fbed69e14500e8b734963eb585/3rdparty/clapack/lapack_LICENSE"
+    },
+    "cv-HarfBuzz.txt": {
+      "sha256": "ba8f810f2455c2f08e2d56bb49b72f37fcf68f1f4fade38977cfd7372050ad64",
+      "origin": "https://raw.githubusercontent.com/opencv/opencv/e4f78fbcf1a773fbed69e14500e8b734963eb585/3rdparty/harfbuzz/COPYING"
+    },
+    "cv-ITT.txt": {
+      "sha256": "cf48cdd9ed87c2031b68fb1b9f4cfb55d00dcf815b21a30bf8304aa1e5e6f76a",
+      "origin": "https://raw.githubusercontent.com/opencv/opencv/e4f78fbcf1a773fbed69e14500e8b734963eb585/3rdparty/ittnotify/src/ittnotify/BSD-3-Clause.txt"
+    },
+    "cv-libjpeg-turbo.txt": {
+      "sha256": "96f5b328adbb78eeaaec6980d73fd558cb1e4d62560ed615646bc3cf5e532430",
+      "origin": "https://raw.githubusercontent.com/opencv/opencv/e4f78fbcf1a773fbed69e14500e8b734963eb585/3rdparty/libjpeg-turbo/LICENSE.md"
+    },
+    "cv-IJG.txt": {
+      "sha256": "75815e3bf6484201a3c3d17a1bbf10f2e8e3237f84df10a2357ea896db2a81d6",
+      "origin": "https://raw.githubusercontent.com/opencv/opencv/e4f78fbcf1a773fbed69e14500e8b734963eb585/3rdparty/libjpeg-turbo/README.ijg"
+    },
+    "cv-PNG.txt": {
+      "sha256": "bdb0a645ea18c60507d0368379b1ac5474b92255fcc2d115e07486a7672ba526",
+      "origin": "https://raw.githubusercontent.com/opencv/opencv/e4f78fbcf1a773fbed69e14500e8b734963eb585/3rdparty/libpng/LICENSE"
+    },
+    "cv-TIFF.txt": {
+      "sha256": "0e27c2382d7b8147972bbb746e04059a1152c8d0fda9d03ef1399d1a433c4ade",
+      "origin": "https://raw.githubusercontent.com/opencv/opencv/e4f78fbcf1a773fbed69e14500e8b734963eb585/3rdparty/libtiff/LICENSE.md"
+    },
+    "cv-WebP.txt": {
+      "sha256": "5aec868f669e384a22372a4e8a1a6cd7d44c64cd451f960ca69cc170d1e13acf",
+      "origin": "https://raw.githubusercontent.com/opencv/opencv/e4f78fbcf1a773fbed69e14500e8b734963eb585/3rdparty/libwebp/COPYING"
+    },
+    "cv-OpenJPEG.txt": {
+      "sha256": "a6af136f3e15038a666b61f376612a07d9a4e48cb7c01adbf3e33b3f14ab49b6",
+      "origin": "https://raw.githubusercontent.com/opencv/opencv/e4f78fbcf1a773fbed69e14500e8b734963eb585/3rdparty/openjpeg/LICENSE"
+    },
+    "cv-protobuf.txt": {
+      "sha256": "6e5e117324afd944dcf67f36cf329843bc1a92229a8cd9bb573d7a83130fea7d",
+      "origin": "https://raw.githubusercontent.com/opencv/opencv/e4f78fbcf1a773fbed69e14500e8b734963eb585/3rdparty/protobuf/LICENSE"
+    },
+    "cv-zlib.txt": {
+      "sha256": "e32ff4e00d9d94930537635291da39e7e612703334bf6fde8c7f1686fe8a45a2",
+      "origin": "https://raw.githubusercontent.com/opencv/opencv/e4f78fbcf1a773fbed69e14500e8b734963eb585/3rdparty/zlib/LICENSE"
+    },
+    "cv-OpenCL.txt": {
+      "sha256": "cfaceadff07c2c9458283079cd0166872aa2d93d5c480f1f417be321aa7e0f4d",
+      "origin": "https://raw.githubusercontent.com/opencv/opencv/e4f78fbcf1a773fbed69e14500e8b734963eb585/3rdparty/include/opencl/LICENSE.txt"
+    },
+    "IPP-EULA.rtf": {
+      "sha256": "37f11c79f36fb5e1b00aca31c1234a7435c2929d83e181ee802a349ca8571749",
+      "origin": "https://raw.githubusercontent.com/opencv/opencv_3rdparty/4fe81acdb1688d5f2a3fa6f34b1c28793e706f0b/ippicv/ippicv_2026.1.0_win_intel64_20260922_general.zip"
+    },
+    "IPP-notices.txt": {
+      "sha256": "2ea8ba96b484e473c3d93ef17a549a2a1e2be3bac363d08f47f46b17e78a349f",
+      "origin": "https://raw.githubusercontent.com/opencv/opencv_3rdparty/4fe81acdb1688d5f2a3fa6f34b1c28793e706f0b/ippicv/ippicv_2026.1.0_win_intel64_20260922_general.zip"
+    }
+  }
+}

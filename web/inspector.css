@@ -1,0 +1,113 @@
+/* Shared hierarchy for the dock and preferences. */
+#inspector .preferences{
+  position:fixed;inset:0;margin:auto;padding:0;width:min(590px,95vw);max-width:95vw;
+  max-height:92dvh;background:var(--bg);color:var(--ink);border:1px solid #495968;border-radius:10px;
+  box-shadow:0 12px 60px #0008;font:14px/1.45 var(--font)
+}
+#inspector .preferences[open]{display:flex;flex-direction:column}
+.preferences::backdrop{background:#03080db3}
+.preferences .dialoghead{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:12px 16px;border-bottom:1px solid var(--line)}
+.preferences .dialoghead h2{margin:0;overflow-wrap:anywhere}
+.preferences-body{padding:14px 16px;min-height:0;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin}
+.preferences-body section{margin:0}
+.preferences-body :is(input,select,button){min-height:30px}
+.preferences-body input[type=checkbox]{min-height:0}
+#inspector .preferences-body fieldset{margin:10px 0;padding:12px;min-width:0}
+#projectPane #partsList button{width:auto;flex:none}
+#projectPane #partsList .part-select{flex:1;min-width:0;overflow-wrap:anywhere;text-align:left;color:var(--accent)}
+#projectPane details>summary,#inspector #dockBody details>summary{cursor:pointer;line-height:20px;font-size:14px;font-weight:600;list-style-position:inside}
+#projectPane details[open]>summary{color:#b4d8f3;margin-bottom:8px}
+#projectPane #pnControls{margin:0;border:0;padding:2px 0}
+#projectPane #pnControls :is(select,input){max-width:100%}
+#projectPane #pnControls label,.preferences #methodSettings label:has(input[type=checkbox]),#projectPane #linkPanel label:has(input[type=checkbox]){justify-content:flex-start}
+#projectPane #pnControls label{font-size:13px;margin:2px 0}
+#projectPane #pnFields label{display:grid;grid-template-columns:94px minmax(40px,1fr) 54px}
+#studioPreferences #methodSettings label:has(select){display:grid;grid-template-columns:145px minmax(0,1fr)}
+#studioPreferences #methodSettings select{margin:0}
+#inspector #singleTools .cut-controls{display:grid;grid-template-columns:1fr;gap:5px;margin-top:8px}
+#inspector #singleTools .cut-controls button{text-align:left;white-space:normal;width:100%;margin:0}
+#inspector #singleTools .selection-commands button{white-space:normal}
+#inspector #frameCard #visualVerdict[data-grade=unknown]::before{background:#8694a3}
+#inspector #dockBody #reviewStatus:empty{display:none}
+#inspector #dockBody #selectionTitle{margin-top:12px}
+#projectPane #pnFields input,#projectPane #pnMethod{width:100%}
+#inspector #dockBody{overflow-anchor:none}
+#inspector .card-head{justify-content:flex-start}
+#inspector #frameCard .card-head #frameVisibility{margin-left:auto}
+#inspector #frameCard .card-head #motionFrame{margin-right:0}
+#inspector #sections button{white-space:nowrap;letter-spacing:-.01em}
+#projectPane #clipCard{margin:10px 0 0}
+#projectOptionsStatus:empty{display:none}
+#canvasOptions{margin:0 0 10px;padding:8px;min-width:0;border:1px solid var(--line);border-radius:6px;font-size:13px}
+#canvasOptions legend{color:var(--accent);padding:0 5px;font-weight:600}
+#projectPane #canvasOptions label{display:grid;grid-template-columns:98px minmax(0,1fr);align-items:center;gap:6px;margin:5px 0}
+#projectPane #canvasOptions #canvasFields label{grid-template-columns:98px minmax(0,1fr) auto}
+#canvasOptions :is(input,select,button){box-sizing:border-box;width:100%}
+#canvasOptions button{margin-top:5px}
+#renderScope:not([hidden]),#renderScope label{display:grid;gap:8px}
+#renderScope select{max-width:100%;width:310px;min-width:0}
+#renderStatus{display:block;overflow-wrap:anywhere}
+#resolveReview{min-width:0;max-width:100%}
+#projectOptionsStatus{display:block;color:var(--accent)}
+#inspector .scope-note,#inspector #contextLayer{color:var(--muted);text-align:left;font:13px/1.5 var(--font)}
+#inspector #contextLayer{margin:1px 0 12px}
+#inspector #sections{display:flex;flex-wrap:wrap}
+#inspector #sections button{flex:1 0 auto;max-width:100%;overflow:hidden;text-overflow:ellipsis}
+#inspector #sections button{padding-inline:1px;font-size:clamp(11px,3.45cqw,14px)}
+#inspector .card-head{gap:7px;display:flex;align-items:center}
+
+#inspector [hidden],#drawingDialog [hidden]{display:none!important}
+#inspector #projectPane details{background:#19232c;border-color:#344452;padding:9px 10px}
+#inspector #projectPane details[open]>summary{padding-bottom:8px;border-bottom:1px solid #32404d}
+#inspector #projectPane .part{flex-wrap:wrap}
+#projectPane .part button{padding:4px 7px}
+#inspector #projectPane .part-select{white-space:normal;line-height:1.4}
+#projectPane #reviewLoop{width:auto}
+#projectPane #checkOptions label{justify-content:flex-start}
+#projectPane label{min-width:0;flex-wrap:wrap}
+#projectPane #pnControls label{flex-wrap:wrap}
+#projectPane :is(.pn-actions,.link-buttons,.seam-row){flex-wrap:wrap}
+#inspector #projectPane :is(.pn-actions,.link-buttons,.seam-row) button{width:auto;white-space:normal}
+#inspector #projectPane :is(input,select,button){min-width:0}
+#inspector #projectPane :is(button,summary){overflow-wrap:anywhere}
+#inspector #projectPane #clipHeading{overflow-wrap:anywhere}
+#inspector #sections button{min-width:0}
+#inspector .dock-project{margin-bottom:9px}
+#inspector .card-head :is(h2,h3){margin:0 auto 0 0;min-width:0;overflow-wrap:anywhere}
+#inspector .square{width:29px;height:29px;display:grid;place-items:center;flex:none;font:20px/1 var(--font);padding:0}
+#frameMeasurements:not(:has(> .frame-fields:not([hidden]) > div)),
+#frameMeasurements > .frame-fields:empty,
+#frameMeasurements:not(:has(> #fxReadout:not([hidden]) > div)) > #stackTitle{display:none}
+#inspector #frameCard{padding:12px;margin:12px 0 0}
+#inspector #frameCard .property-box,#inspector #frameCard details,#inspector #dockBody .dock-block{
+  padding:0 11px;margin:10px 0 0;background:#19232c;border:1px solid #344452;border-radius:7px
+}
+#inspector #frameCard .property-box{padding-block:9px}
+#inspector #frameCard details>summary,#inspector #dockBody .dock-block>summary{padding:9px 0}
+#inspector #frameCard details[open],#inspector #dockBody .dock-block[open]{padding-bottom:10px}
+#inspector #frameCard details[open]>summary,#inspector #dockBody .dock-block[open]>summary{border-bottom:1px solid #32404d;color:#b4d8f3;margin-bottom:9px}
+#inspector #frameCard p{font-size:14px;line-height:1.48;overflow-wrap:anywhere;margin:6px 0}
+#frameCard #visualVerdict{font-size:14px}
+#inspector #localModifiers{margin-top:5px}
+#inspector #localModifiers button{width:100%;display:flex;align-items:center;gap:7px;text-align:left;font-size:13px;padding:6px;margin-top:3px}
+#localModifiers button svg{width:17px;height:17px;flex:none;stroke:var(--fx);stroke-width:1.6;fill:none}
+#localModifiers button small{margin-left:auto;color:var(--muted)}
+#inspector #objectProperties button{margin:8px 6px 0 0}
+#objectProperties button[aria-pressed=true]{background:#244243;color:#9be2ce}
+#inspector .tool-list,#inspector .selection-commands{display:grid;gap:6px}
+#inspector .selection-commands:not(:empty){grid-template-columns:1fr 1fr;margin-bottom:8px}
+#inspector .tool-list button{white-space:normal;text-align:left;padding:8px 10px;margin:0}
+#inspector .scope-link{font-size:13px;margin:0 0 8px;color:var(--accent)}
+#inspector #analysisScope{margin:0 0 6px}
+#inspector #selectionTitle{margin:12px 0 0;font-size:16px}
+#inspector #frameJump input{width:0}
+#inspector #frameNote:empty{display:none}
+.lane-head button.lane-select{border:0;background:transparent;text-align:left;font-weight:600;color:inherit;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;margin:0;padding:0;font-size:12px}
+.lane-head button.lane-select:hover{background:#30404a;color:white}
+#drawingTransport:not([hidden]){display:flex;align-items:center;justify-content:center;min-width:0}
+#drawingTransport .fx-playback{height:76px;flex:0 0 35px;grid-template-columns:35px}
+#drawingTransport .pair-rail{min-width:0}
+#drawingDialog #drawingPosition{display:block;color:var(--accent);margin-bottom:8px}
+#drawingDialog .drawing-panel>div:not([hidden]){margin-top:12px}
+#drawingDialog .drawing-panel>div>h3{margin-bottom:8px}
+@container (max-width:330px){#inspector .selection-commands:not(:empty){grid-template-columns:1fr}}

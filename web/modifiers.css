@@ -1,0 +1,269 @@
+.fx-crop,[data-kind=crop]{--fx:#8ad8cd;--fx-bg:#193535}
+.fx-color,[data-kind=color]{--fx:#d3afff;--fx-bg:#302541}
+.fx-curves,[data-kind=curves]{--fx:#ff9bcf;--fx-bg:#432636}
+.fx-opacity,[data-kind=opacity]{--fx:#f2b46e;--fx-bg:#392e20}
+.fx-lightmap,[data-kind=lightmap]{--fx:#96caff;--fx-bg:#203245}
+.fx-denoise,[data-kind=denoise]{--fx:#a6dd8e;--fx-bg:#233922}
+[data-kind=mask]{--fx:#ffdc81;--fx-bg:#3d301e}
+[data-kind=layer]{--fx:#91aaff;--fx-bg:#232f51}
+[data-kind=layerOpacity]{--fx:#ffc09c;--fx-bg:#473025}
+[data-kind=grade]{--fx:#d6a0d4;--fx-bg:#442f45}
+[data-kind=curve]{--fx:#ff9d9d;--fx-bg:#40282a}
+[data-kind=bundle]{--fx:#c0c9d1;--fx-bg:#30383f}
+:is(#editMarks,#fxTrack) .modifier-mark{display:grid;place-items:center;grid-template:minmax(0,1fr)/minmax(0,1fr);color:var(--fx);border:1px solid color-mix(in srgb,var(--fx) 75%,var(--fx-bg));background:var(--fx-bg);border-radius:3px}
+:is(#editMarks,#fxTrack) .modifier-mark svg{width:100%;height:100%;max-width:16px;max-height:16px;stroke:currentColor;fill:none;stroke-width:2;pointer-events:none}
+:is(#editMarks,#fxTrack) .modifier-mark:is(:hover,:focus-visible):enabled{background:color-mix(in srgb,var(--fx) 32%,var(--fx-bg));border-color:var(--fx);color:white}
+#fxTrack .fx-muted .modifier-mark{filter:grayscale(1);opacity:.7}
+#fxReadout .mask-badge,#localModifiers button .mask-badge,#editMarks .modifier-mark .mask-badge{width:15px;height:15px;color:var(--fx);stroke:currentColor;stroke-width:2;fill:none;pointer-events:none}
+#fxReadout .mask-badge{vertical-align:middle;margin-left:5px}
+#noiseTools:not([hidden]),#transformTools:not([hidden]),#fxMapTools:not([hidden]){display:grid;min-width:0;gap:8px}
+#noiseTools>label{display:flex;align-items:center;gap:6px}
+#noiseTools #fxFields{border-block:1px solid #33564c;min-width:0}
+#noiseTools select{flex:1;min-width:0}
+#noiseHint{line-height:1.4;color:#afe3d6}
+#noiseTools [hidden],#fxDialog #fxFields label[hidden],#fxDialog #fxTargetRow[hidden]{display:none}
+:is(#frameSettings,#fxDialog,#timingDialog,#boundaryPair,#drawingDialog,#pixelDialog,#samLab){
+  --mint:#9ae6d5;
+  --dialog-inset:clamp(8px,1.5vmin,22px);
+  width:calc(100vw - 2 * var(--dialog-inset));
+  height:calc(100dvh - 2 * var(--dialog-inset));
+  max-width:none;max-height:none;overflow:auto;
+  padding:clamp(10px,1.8vmin,18px);border:1px solid #465761;border-radius:12px;
+  background:#141a20;box-shadow:0 24px 80px #0009;
+}
+:is(#frameSettings,#fxDialog,#timingDialog,#boundaryPair,#drawingDialog,#pixelDialog,#samLab)[open]{display:flex;flex-direction:column;gap:12px}
+:is(#frameSettings,#fxDialog,#timingDialog,#boundaryPair,#drawingDialog,#pixelDialog,#samLab) :is(button,input:not([type=range],[type=checkbox]),select,textarea,.upload){
+  font:14px var(--font);color:var(--ink);border-radius:6px;border:1px solid #3b4956;background:#232d37;padding:7px 10px;transition:background .12s,border-color .12s}
+:is(#frameSettings,#fxDialog,#timingDialog,#boundaryPair,#drawingDialog,#pixelDialog,#samLab) :is(button,.upload):hover:not(:disabled){background:#30404a;border-color:#75919d}
+:is(#frameSettings,#fxDialog,#timingDialog,#boundaryPair,#drawingDialog,#pixelDialog,#samLab) :is(button,input,select):focus-visible{outline:2px solid #8ccfca;outline-offset:1px}
+:is(#frameSettings,#fxDialog,#timingDialog,#boundaryPair,#drawingDialog,#pixelDialog,#samLab) button:disabled{opacity:.52}
+:is(#frameSettings,#fxDialog,#timingDialog,#boundaryPair,#drawingDialog,#pixelDialog,#samLab) input:is([type=checkbox],[type=range]){accent-color:#83d7c6}
+:is(#frameSettings,#fxDialog,#timingDialog,#boundaryPair,#drawingDialog,#pixelDialog,#samLab) :is(h2,h3,p){margin:0}
+:is(#frameSettings,#fxDialog,#timingDialog,#boundaryPair,#drawingDialog,#pixelDialog,#samLab) h2{font-size:19px}
+:is(#frameSettings,#fxDialog,#timingDialog,#boundaryPair,#drawingDialog,#pixelDialog,#samLab) h3{font-size:15px}
+:is(#frameSettings,#fxDialog,#timingDialog,#boundaryPair,#samLab) small:not([data-sign]){display:block;color:#aabdc8;font-size:13px;font-weight:400}
+#frameSettings .frame-inspector,:is(#fxDialog,#timingDialog,#samLab) .fx-edit,#pairEditor .pair-workspace{display:grid;grid-template-columns:minmax(0,1fr) clamp(340px,36vw,425px);min-height:0;flex:1;gap:16px;margin:0;align-items:stretch}
+#frameSettings .settings-info,:is(#fxDialog,#timingDialog,#samLab) .fx-edit section,#pairEditor #pairTools{padding:1px 8px 8px 1px;overflow:auto;scrollbar-width:thin;min-height:0;min-width:0}
+#frameSettings .settings-preview,#fxDialog .fx-images{background:#090e13;border:1px solid #303c46;display:grid;grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto;gap:0;min-height:0;border-radius:8px;overflow:hidden;position:relative}
+#homeStage{position:relative;min-width:0;min-height:0;overflow:hidden}
+#homeCrop{color:#c5d6e0;font-size:14px}
+#homeSurface{position:absolute;inset:0;margin:auto;user-select:none}
+#frameSettings #patchCanvas{max-height:none;max-width:none;height:100%;width:100%;touch-action:none}
+#frameSettings #patchSettings .settings-heading{justify-content:flex-start;gap:12px}
+#frameSettings figcaption{background:#172029;color:#aabfc9;border:0;text-align:center;padding:5px;font-size:13px}
+#settingsPreviewLabel:empty{display:none}
+.wipe-labels{position:absolute;inset:0;z-index:2;pointer-events:none;user-select:none;container-type:inline-size;display:grid;grid-template-columns:var(--split,50%) minmax(0,1fr)}
+/* % follows the visible side, cqw the whole image. Centre the larger label from 90% coverage. */
+.wipe-labels>div{container:wipe-side / inline-size;width:100%;max-width:calc(clamp(33.333cqw,50% + 5cqw,50cqw) + 36px);display:flex;align-items:flex-start;justify-content:flex-end}
+.wipe-labels>div:last-child{justify-self:end;justify-content:flex-start}
+.wipe-labels span{width:60px;margin:9px 6px 0;text-align:center;border-radius:6px;border:1px solid #91a7ba99;background:#111f2eed;color:#e4f2ff;font:600 13px/22px var(--font);box-shadow:0 1px 5px #0005}
+.wipe-labels>div:last-child span{background:#102e2bee;color:#a6f6e2;border-color:#76cfb999}
+@container wipe-side (width < 72px){.wipe-labels span{display:none}}
+:is(#modCards,#fxCards){display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:12px 0 16px}
+:is(#modCards,#fxCards) .mod-card{display:grid;grid-template-columns:24px minmax(0,1fr);gap:4px 8px;align-items:center;text-align:left;padding:13px 10px;min-height:78px;background:#1e2831}
+:is(#modCards,#fxCards) .mod-card:hover{background:#263c40;border-color:#66ad9e}
+.mod-card svg{width:22px;height:22px;fill:none;stroke:var(--fx,var(--mint));stroke-width:1.55;stroke-linecap:round;stroke-linejoin:round}
+:is(#modCards,#fxCards) small{grid-column:1/-1}
+#modMaskTargets,.mod-block,#frameSettings .settings-layer,#frameSettings #patchSettings{display:grid;gap:10px;border:1px solid #3a4855;background:#1b232c;padding:12px;border-radius:8px}
+#modMaskTargets{grid-template-columns:1fr 1fr;margin:8px 0 15px}
+#modMaskTargets strong{grid-column:1/-1}
+#modStack{display:grid;gap:6px;margin:9px 0 18px}
+.mod-empty{padding:10px 12px;border:1px dashed #3b4956;border-radius:6px}
+.mod-applied{display:flex;gap:5px}
+.mod-masked{flex:1;min-width:0;display:flex;flex-direction:column;background:#162529;border:1px solid #335054;border-radius:7px}
+#frameSettings .mod-applied .mod-masked .mod-current{border:0;border-radius:6px 6px 0 0}
+:is(#frameSettings,#fxStack) .mod-masked .mod-mask{display:flex;align-items:center;gap:7px;color:var(--fx);font-size:12px;text-align:left;overflow-wrap:anywhere}
+:is(#frameSettings,#fxStack) .mod-masked .mod-mask{margin:0 5px 5px 21px;padding:6px 8px;border:1px solid #625539;border-radius:5px;background:#28271f}
+:is(#frameSettings,#fxStack) .mod-masked button.mod-mask:is(:hover,:focus-visible):enabled{background:var(--fx-bg);border-color:var(--fx)}
+.mod-masked .mod-mask svg{width:15px;height:15px;flex:none;stroke:currentColor;fill:none;stroke-width:2}
+.mod-off .mod-masked{filter:grayscale(1)}
+#frameSettings .mod-applied .mod-current{display:grid;flex:1;min-width:0;align-items:center;text-align:left;grid-template-columns:26px 1fr;gap:2px 8px;padding:9px 12px;background:#1a2e30;border:1px solid #335054;border-radius:7px}
+#frameSettings .mod-applied button.mod-current:hover{background:#234141;border-color:#59a090}
+.mod-current small{grid-column:2;overflow-wrap:anywhere}
+.mod-current .mod-range{display:block;color:var(--muted);margin-top:2px}
+.mod-current svg{grid-row:1/3}
+.mod-power{font-size:18px!important;align-self:stretch}
+.mod-off .mod-card,.mod-off.mod-card{opacity:.6;filter:grayscale(1)}
+#frameSettings .mod-applied button[aria-pressed=true],#frameSettings #patchSave,#fxDialog #fxApply,#timingDialog #timingApply,#fxDialog #fxDraw[aria-pressed=true]{color:#a7f1df;border-color:#45796f;background:#213e3c}
+#frameSettings .settings-layer p{color:#c1ced7;font-size:13px;margin:0}
+#frameSettings details{padding:10px 0;margin-top:8px;border-top:1px solid var(--line);font-size:14px}
+#frameSettings summary{cursor:pointer;color:var(--accent);padding-bottom:6px}
+#frameSettings .patch-controls select{max-width:260px;min-width:0}
+#frameSettings .upload{cursor:pointer}
+#frameSettings #patchNote{width:100%;resize:vertical}
+#frameSettings .patch-controls{margin:0}
+#frameSettings #patchStatus{font-size:13px;color:#b0c2d0}
+#frameSettings #patchSettings{gap:12px}
+#patchStatus:empty{display:none}
+.patch-shape{display:grid;gap:10px;background:#131b22;border:1px solid #33434e;border-radius:6px;padding:12px;min-width:0}
+.patch-shape strong{margin-right:auto}
+#patchSettings .patch-sliders{margin:0;font-size:13px;grid-template-columns:118px minmax(0,1fr) 52px}
+.mask-controls{display:grid;gap:8px}
+.mask-controls .fx-row{display:flex;align-items:center;gap:12px;flex-wrap:wrap}
+.mask-controls .fx-row:last-child{display:grid;grid-template-columns:1fr 1fr;gap:6px}
+.mask-controls .fx-feather{display:grid;grid-template-columns:100px minmax(0,1fr) 52px;align-items:center;gap:6px;font-size:13px}
+.mask-controls .fx-feather input{min-width:0;width:100%;accent-color:var(--accent)}
+.mask-controls output{text-align:right;font-variant-numeric:tabular-nums}
+#patchSettings .patch-controls{font-size:13px}
+#fxDialog #fxStage{display:grid;place-items:center;min-height:0;min-width:0;grid-template-rows:1fr;grid-template-columns:1fr;position:relative}
+#fxStage #fxSurface{overflow:visible;max-height:none;max-width:none;position:absolute;inset:0;margin:auto;isolation:isolate}
+#fxSurface :is(#fxOriginal,#fxResult,#fxContour){position:absolute;inset:0;width:100%;height:100%;max-height:none;touch-action:none}
+#fxStage[data-mode=framing] #fxSurface:not([data-guides]) #fxResult{display:none}
+#patchContour,.before-guides{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.before-guides{display:none;z-index:9;clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+:is([data-guides=both],[data-guides=before])>.edit-guides:not([hidden])+.before-guides{display:block}
+/* A mask keeps the interactive canvas hit-testable across the divider. */
+[data-guides=both]>.edit-guides{mask-image:linear-gradient(to right,transparent var(--split),#000 var(--split))}
+.edit-guides,.crop-box{z-index:9}
+[data-guides] .crop-box path{fill:none}
+[data-guides=before] :is(.edit-guides,.crop-box){clip-path:inset(-100% calc(100% - var(--split)) -100% -100%)}
+[data-guides=after] :is(.edit-guides,.crop-box){clip-path:inset(-100% -100% -100% var(--split))}
+[data-guides=none] :is(.edit-guides,.crop-box){visibility:hidden}
+.crop-box{inset:0;background:none;pointer-events:none}
+.crop-box svg{width:100%;height:100%;overflow:visible}
+.crop-box polygon,.crop-box i{pointer-events:auto}
+#fxDialog #fxFields details label{grid-template-columns:92px minmax(0,1fr) 74px 16px 30px}
+#fxFields details{padding:7px 0;border-top:1px solid #334151}
+#fxFields details button{padding:2px;color:#99c5c6}
+#patchStatus{min-height:1.4em}
+#transformTools small,#transformMatchInfo{display:block;color:#aac0cd;margin:6px 0}
+#batchReports details{border:1px solid #364755;padding:10px;border-radius:6px;margin-bottom:8px}
+#batchReports button{display:block;margin:6px 0}
+#batchReports button[aria-pressed=true]{color:#87e2cc}
+.crop-grip,.crop-rotate{position:absolute;display:grid;place-items:center;transform:translate(-50%,-50%);width:21px;height:21px}
+.crop-grip::after{content:"";width:9px;height:9px;background:#b1ffed;border:1px solid #122e2b;border-radius:2px}
+.crop-grip:hover::after{background:white}
+.crop-rotate{top:-22px;left:50%;border:1px solid #aaffec;border-radius:50%;background:#133d39;font:18px/1 sans-serif;color:#c2fff5;cursor:grab}
+.crop-rotate::after{content:"";position:absolute;top:100%;height:7px;border-left:1px solid #aaffec}
+.crop-rotate:active{cursor:grabbing}
+#fxContour{cursor:crosshair}
+.wipe-line{position:absolute;z-index:12;top:0;bottom:0;left:var(--split);width:2px;transform:translateX(clamp(-2px,calc(-1 * var(--split)),0px));background:#adf2dc;touch-action:none;cursor:ew-resize;pointer-events:none}
+.wipe-source{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;z-index:8;clip-path:inset(0 calc(100% - var(--split)) 0 0)}
+.wipe-labels{z-index:10}
+.wipe-active{cursor:ew-resize!important}
+.wipe-active *{cursor:ew-resize!important}
+.draft-history{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.inspector-views{display:flex;align-items:center;justify-content:center;gap:10px;flex-wrap:wrap;min-width:0}
+:is(#fxDialog,dialog) .dialoghead button.dialog-close{flex:none;display:grid;place-items:center;width:34px;height:34px;padding:0}
+.dialog-close::before,.dialog-close::after{content:"";grid-area:1/1;width:15px;height:2px;background:currentColor;border-radius:1px;transform:rotate(45deg)}
+.dialog-close::after{transform:rotate(-45deg)}
+.edit-compare{display:flex;align-items:center;gap:10px;padding:3px 4px 3px 3px;min-width:0;border:1px solid #33414d;border-radius:8px;background:#0d141a;font-size:13px}
+.edit-compare label>span{padding:5px 8px;color:var(--ink);border-left:1px solid #33414d}
+.edit-compare label{display:flex;align-items:center;gap:6px;color:#b9cad4;min-width:0}
+.edit-compare :is(select,span){min-width:0;width:180px;max-width:100%}
+@media(max-width:1270px){
+  dialog>.dialoghead.inspector-head:has(.inspector-views){grid-template-columns:minmax(0,1fr) auto}
+  .inspector-head:has(.inspector-views) .inspector-actions{grid-column:2;grid-row:1}
+  .inspector-views{grid-column:1/-1;grid-row:2}
+}
+@media(max-width:650px){
+  .inspector-head:has(.inspector-views) .inspector-actions{grid-column:1/-1;grid-row:2;flex-wrap:wrap;justify-content:flex-end}
+  .inspector-head:has(.inspector-views) .mode-title{grid-column:1/-1}
+  .inspector-views{grid-row:3}
+}
+.edit-compare button{flex:none;display:inline-flex;align-items:center;gap:7px}
+.edit-compare button::before{content:"";width:15px;height:12px;background:linear-gradient(to right,currentColor 46%,transparent 46%);border:1px solid currentColor;border-radius:3px}
+:is(#frameSettings,#fxDialog,#curveDialog) .edit-compare :is(button,select){height:30px;font-size:13px;padding:4px 8px}
+:is(#frameSettings,#fxDialog,#curveDialog) .edit-compare button[aria-pressed=true]{color:#a7f1df;border-color:#45796f;background:#213e3c}
+#pairEditor #pairContourRow{display:flex;align-items:center;justify-content:flex-start;gap:6px;font-size:13px;margin-top:8px}
+#curveSurface{position:relative;max-width:100%}
+#curveImage{display:block;max-width:100%;max-height:60vh}
+#pairStage .analysis-contour{position:absolute;inset:0;margin:auto;object-fit:contain;pointer-events:none;width:100%;height:100%;z-index:1}
+#pairStage .pair-half .analysis-contour{object-fit:fill}
+#boundaryImages span{z-index:2}
+#pairStage.zoomed .analysis-contour{transform:scale(var(--pair-scale));transform-origin:var(--pair-x,50%) var(--pair-y,50%)}
+#pairSurface{isolation:auto}
+#pairStage #pairSurface{cursor:default}
+#fxStage[data-loading] #fxSurface{visibility:hidden}
+#fxStage[data-loading]::before{content:attr(data-loading-label);color:var(--muted)}
+#fxDialog #fxFields label{grid-template-columns:110px minmax(0,1fr) 82px 14px}
+#fxDialog #fxFields input[type=number]{padding:6px}
+#fxDialog #fxBorderRow,#fxMaskFields{display:grid;gap:9px}
+#fxDialog .fx-scope{min-width:0;min-height:0;align-self:start;max-height:100%;grid-template-columns:minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);padding:10px;gap:10px}
+#fxDialog .fx-scope section{gap:9px;padding:0 6px 0 0;margin-right:-6px}
+#fxDialog .fx-scope:has(#fxGroup[hidden]){grid-template-rows:minmax(0,1fr)}
+.modifier-library{--shelf-bg:#131b22;min-width:0;background:var(--shelf-bg);border:1px solid #33434e;border-radius:6px;padding:0 10px 10px}
+.modifier-library-head{background:var(--shelf-bg);padding:10px 0 8px;display:grid;gap:8px}
+.modifier-library-head h3{margin:0}
+.modifier-tabs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:4px;padding:3px;border:1px solid #314250;border-radius:6px;background:#0e151b}
+:is(#fxTabs,#modTabs).modifier-tabs button{display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;background:transparent;border:1px solid transparent;color:#b6c6d2;font-size:13px;font-weight:600;height:30px}
+:is(#fxTabs,#modTabs).modifier-tabs button[aria-pressed=true]{color:#a3eddb;background:#203d39;border-color:#488f80}
+:is(#fxTabs,#modTabs).modifier-tabs button:hover:enabled{color:#d5fff4;border-color:#5eab9b}
+.modifier-tabs span{min-width:19px;padding:1px 3px;border-radius:4px;background:#080e156b;font-size:12px;font-variant-numeric:tabular-nums}
+#modifierHome .modifier-library{margin-bottom:12px}
+#modifierHome :is(#modCards,#modStack){margin-bottom:0}
+#fxGroup{min-height:0;max-height:38vh;overflow:auto;scrollbar-width:thin;scroll-padding-top:80px}
+#fxGroup .modifier-library-head{position:sticky;top:0;z-index:1}
+#fxGroup #fxCards{gap:5px;margin:0}
+#fxDialog #fxCards .mod-card{padding:7px;min-height:58px;font-size:13px}
+#fxCards small{font-size:11px;color:var(--muted)}
+#fxMaskTargets,#fxStack{display:grid;grid-template-columns:minmax(0,1fr);gap:4px}
+#fxStack .group-line:has(>button:nth-child(6)) .group-owner{
+  display:grid;grid-template-columns:auto minmax(0,1fr);gap:1px 6px
+}
+#fxStack .group-line:has(>button:nth-child(6)) .group-owner svg{grid-row:span 2}
+#fxStack .group-line:has(>button:nth-child(6)) .group-owner small{max-width:100%;margin-left:0;font-size:12px}
+#fxMaskTargets button[data-target] svg{stroke:#ffdc81}
+#fxDialog #noiseScope{color:var(--muted);font-size:12px;font-weight:400;line-height:1.45}
+#fxGroup button{font-size:13px;padding:5px 8px}
+#fxStack .group-line{display:flex;align-items:center;gap:4px}
+#fxStack .mod-masked{gap:4px;background:#10171d}
+#fxStack .mod-masked .mod-mask{position:relative;min-height:28px}
+#fxStack .mod-mask small{margin-left:auto;color:inherit;font-size:12px}
+#fxStack .group-off ~ .mod-mask{opacity:.65}
+#fxStack .mod-mask[aria-current=true]{border-color:var(--fx);background:var(--fx-bg)}
+.mask-selector,.mask-selector label,#fxMaskModeRow{display:flex;align-items:center;gap:8px;min-width:0}
+.mask-selector label,.mask-selector select,#fxMaskMode{min-width:0;flex:1}
+.group-owner strong{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0}
+#fxDialog #fxMaskFields .mask-selector button{white-space:nowrap}
+#fxStack .mod-mask::before{content:"";position:absolute;left:-13px;top:-5px;height:calc(50% + 4px);width:9px;border:solid #667582;border-width:0 0 1px 1px;border-radius:0 0 0 4px}
+#fxStack .mod-mask:not(:last-child)::after{content:"";position:absolute;left:-13px;top:calc(50% - 5px);bottom:-7px;border-left:1px solid #667582}
+#fxStack .group-owner{display:flex;align-items:center;gap:7px;min-width:0;flex:1;text-align:left;color:var(--fx)}
+#fxStack .group-owner[aria-pressed=true]{border-color:var(--fx);background:var(--fx-bg)}
+#fxStack .group-owner small{margin-left:auto;color:var(--muted);max-width:42%;overflow:hidden;white-space:nowrap;text-overflow:ellipsis}
+:is(#fxStack,#fxMaskTargets) svg{width:17px;height:17px;stroke:var(--fx);fill:none;stroke-width:1.9;flex:none}
+#fxMaskTargets button{display:flex;align-items:center;gap:7px;text-align:left}
+#fxMaskTargets{padding:9px;border:1px solid #695832;border-radius:6px;background:#171d21}
+#fxStack .group-incomplete small{color:#ffd27f}
+#fxStack .group-line button:not(.group-owner){width:28px;height:29px;display:grid;place-items:center;padding:0}
+#fxStack .group-line button:not(.group-owner),#frameSettings .mod-remove{flex:none}
+#frameSettings .mod-remove{width:30px;padding:0}
+:is(#fxStack,#modStack) button.mod-remove{color:#c1b6bb}
+:is(#fxStack,#modStack) button.mod-remove:is(:hover,:focus-visible):enabled{color:#ffb0ac;background:#462729;border-color:#af6263}
+:is(#fxStack,#modStack) .mod-remove svg{width:16px;height:16px;fill:none;stroke:currentColor;stroke-width:1.75;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle}
+#fxStack .group-off .group-owner{text-decoration:line-through;opacity:.65}
+#fxTargetRow{display:grid;align-items:center;grid-template-columns:max-content minmax(0,1fr);gap:14px;padding:1px 2px 2px}
+#fxTargetRow strong,#fxOutputTarget{font-size:15px}
+#fxTarget{width:100%;min-width:0}
+#fxDialog .fx-section{min-width:0;display:grid;grid-template-columns:minmax(0,1fr);gap:9px;padding:11px 12px;border:1px solid #33434e;border-radius:6px;background:#131b22}
+#fxDialog .fx-section .fx-row h3{margin-right:auto}
+#fxDialog .fx-section .fx-row:has(>label){gap:12px}
+#fxDialog .fx-section label:has(>input[type=checkbox]){display:inline-flex;align-items:center;gap:5px}
+#fxDialog .fx-section input[type=checkbox]{margin:0}
+#fxDialog .fx-section[data-kind]{border-color:color-mix(in srgb,var(--fx) 33%,#19252e)}
+#fxDialog .fx-section[data-kind] h3{display:flex;align-items:center;gap:7px;color:var(--fx)}
+#fxDialog .fx-section[data-kind] h3 svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:1.8}
+#fxDialog .fx-section[data-kind] input{accent-color:var(--fx)}
+#fxDialog #fxParameters #fxMaskTools{background:#1b1d1b;border-color:#625539;padding:9px}
+#fxDialog #fxMaskTools #fxDraw[aria-pressed=true]{border-color:var(--fx);color:var(--fx);background:var(--fx-bg)}
+#fxDialog #fxCurrent{color:#a7cde5;background:#202f3b;border-radius:4px;font-size:13px;padding:2px 7px;font-weight:600}
+#fxDialog #fxFields:empty{display:none}
+#fxDialog #fxFields label{margin:2px 0}
+#fxDialog #fxMaskFields button,#fxDialog #fxAnimation .fx-row button,#fxDialog #fxDraw{padding:5px 9px;font-size:13px}
+#fxDialog #fxMaskFields small{line-height:1.35}
+#fxDialog :is(#fxReset,#fxMore){display:grid;place-items:center;width:30px;height:30px;font-size:16px;line-height:1;padding:0}
+#fxDialog #fxDraw{min-width:138px}
+#fxDialog #fxAnimation #fxCopy{font-size:13px;padding:5px 9px}
+#fxDialog .mod-block{font-size:14px}
+#fxDialog #fxMapTools input{width:74px}
+#fxDialog #fxDots button{padding:1px 4px;color:var(--fx);background:none;border:0}
+#fxDialog #fxKeyMenu .fx-danger,#frameSettings #patchRemove{color:#edafa9}
+#fxKeyMenu hr{width:100%;margin:3px 0;border:0;border-top:1px solid var(--line)}
+#fxDialog #fxApply:disabled{background:#1b222a;border-color:#35414c;color:#8998a5;opacity:1}
+:is(#fxDialog,#timingDialog,#samLab) .fx-edit section>*{flex-shrink:0}
+@media(max-width:800px){
+  #fxDialog .fx-scope{max-height:none;grid-template-rows:auto auto}
+  #frameSettings .frame-inspector,:is(#fxDialog,#timingDialog,#samLab) .fx-edit,#pairEditor .pair-workspace{grid-template-columns:1fr;overflow:auto;grid-template-rows:46dvh auto}
+  #frameSettings .settings-info,:is(#fxDialog,#timingDialog,#samLab) .fx-edit section,#pairEditor #pairTools{overflow:visible}
+  #fxDialog .dialoghead{flex-wrap:wrap}
+}

@@ -1,0 +1,46 @@
+#timingStage{display:flex;position:relative;min-width:0;min-height:0;overflow:hidden;background:#090e13;border:1px solid #303c46;border-radius:8px}
+#timingStage figure{position:relative;flex:1;min-width:0;margin:0}
+#timingStage figure:not([hidden])+figure{border-left:1px solid var(--line)}
+#timingStage canvas{width:100%;height:100%;display:block;object-fit:contain}
+#timingStage figcaption,#timingMessage:not(:empty){position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap;top:10px;padding:4px 10px;border-radius:5px;border:1px solid #456474;background:#0d1c28ed;color:#b1d9ff;font-size:13px;font-weight:600}
+#timingStage figure:last-of-type figcaption{background:#102524ed;border-color:#45796f;color:var(--mint)}
+#timingMessage:not(:empty){top:auto;bottom:12px;max-width:95%;white-space:normal;color:#ffd69c}
+#timingStatus:not(:empty){font-size:13px;color:#edca85}
+#timingDialog .timing-settings{display:flex;flex-direction:column;gap:12px}
+.timing-card{background:#1b252e;border:1px solid #364553;border-radius:8px;padding:14px;display:grid;align-items:center;grid-template-columns:1fr minmax(94px,auto);gap:10px 12px;color:#c3d2de;font-size:14px}
+.timing-card h3{grid-column:1/-1;color:var(--ink);padding-bottom:8px;border-bottom:1px solid #344451}
+.timing-card strong{text-align:right;font-variant-numeric:tabular-nums;color:#e3edf6}
+.timing-card input[type=number]{width:100%;max-width:108px;justify-self:end;text-align:right;font-variant-numeric:tabular-nums}
+#timingRate{grid-column:1/-1;width:100%;margin:1px 0}
+.timing-tail{grid-column:1/-1;background:#151e26;padding:11px 12px}
+#timingRemove{align-self:flex-end;color:#ffb4a9}
+#timingTransport{--thumb:clamp(34px,6dvh,60px);--row:calc(var(--thumb) + 19px);display:grid;grid-template-columns:80px minmax(0,1fr);align-self:center;gap:8px;width:min(100%,calc(88px + var(--count) * 62px));min-width:0;flex:none}
+#timingViewport{min-width:0;overflow-x:auto;scrollbar-width:thin;scrollbar-color:#506673 #121921}
+#timingRails{min-width:calc(var(--count) * 36px);max-width:calc(var(--count) * 62px);display:grid;gap:4px;padding-bottom:3px}
+#timingRows{position:relative;display:grid;gap:4px;--timing-number-height:19px}
+#timingRows .timing-link{pointer-events:none}
+#timingChoices,.timing-rail{display:grid;grid-template-columns:repeat(var(--count),minmax(0,1fr))}
+#timingChoices{height:31px;align-items:center}
+#timingDialog #timingChoices button{height:24px;padding:0 2px;min-width:0;margin:0 2px;font-weight:700}
+#timingDialog #timingChoices button.timing-keep{color:#97dda9}
+#timingDialog #timingChoices button.timing-skip{color:#ffa3a3}
+#timingDialog #timingChoices button.timing-swap{outline:1px solid currentColor}
+#timingTransport .timing-rail{height:var(--row);--side:#9bcfff}
+#timingTransport .timing-rail img{height:var(--thumb)}
+#timingTransport #timingAfter{--side:#94edd7}
+#timingDialog .timing-side{display:grid;grid-template-rows:31px var(--row) var(--row);gap:4px;font-weight:600;font-size:13px}
+#timingDialog #timingTransport .fx-playback{grid-area:1/1;grid-template:1fr/1fr 1fr;height:31px}
+#timingDialog #timingTransport .fx-playback button{width:100%;height:100%}
+.timing-side span{display:grid;place-items:center;color:#94edd7}
+.timing-side span+span{color:#9bcfff}
+@media(max-width:850px){
+  #timingTransport{--thumb:32px}
+}
+@media(max-height:820px){
+  #timingDialog .timing-settings{gap:7px}
+  .timing-card{padding:9px 12px;gap:6px 10px;font-size:13px}
+  .timing-card h3{padding-bottom:4px}
+  #timingDialog .timing-card input[type=number]{height:29px}
+  .timing-tail{grid-template-columns:1fr auto;gap:4px 10px}
+}
+@media(max-height:570px){#timingDialog .fx-edit{min-height:235px}}

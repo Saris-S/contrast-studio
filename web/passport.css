@@ -1,0 +1,27 @@
+#passportCard{margin:0}
+#passportCard .card-head{margin:0}
+#passportGoal{display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere;margin:6px 0 0;color:var(--muted)}
+#inspector #passportDialog{width:min(720px,95vw);height:min(790px,92dvh)}
+#passportDialog .preferences-body{padding-top:0;flex:1}
+#passportTabs{display:flex;gap:6px;position:sticky;top:0;padding:12px 0 6px;background:var(--bg);z-index:1}
+#passportTabs button{flex:1}
+#passportTabs button[aria-pressed=true]{background:#203d39;border-color:#509c90;color:#a0f1df}
+#passportDialog .dialoghead h2{font-size:16px;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#passportDialog .inspector-actions{flex-shrink:0}
+#passportStatus:not(:empty){display:block;padding:10px 16px 0;color:#ffcb87}
+#passportForm fieldset{border:1px solid var(--line);border-radius:8px;background:#19232c}
+#passportForm legend{padding:0 6px;font-weight:600;color:#b4d8f3}
+.passport-field{display:grid;grid-template-columns:minmax(0,1fr) 215px;align-items:center;gap:6px 12px}
+.passport-field+.passport-field{padding-top:10px;margin-top:10px;border-top:1px solid var(--line)}
+#passportForm .passport-field>label{margin:0;font-weight:600}
+.passport-field>:is(input,textarea,select){min-width:0;width:100%;margin:0;box-sizing:border-box}
+.passport-field textarea{grid-column:1/-1;resize:vertical;min-height:48px;line-height:1.4;font:inherit;background:#10171e;color:var(--ink);border:1px solid #3a4b59;border-radius:6px;padding:6px 9px}
+.passport-field :is(input,textarea)::placeholder,.passport-field select:has(option[value=""]:checked){color:var(--muted)}
+.passport-field textarea:focus{outline:2px solid var(--accent);outline-offset:1px}
+.passport-field small{color:var(--muted)}
+.passport-field small.outdated{color:#ffcb87}
+.passport-files{grid-column:1/-1;display:grid;gap:5px}
+#passportForm .passport-files label{display:flex;justify-content:flex-start;align-items:center;gap:6px;margin:0;overflow-wrap:anywhere}
+.delivery-state{display:flex;align-items:baseline;justify-content:space-between;gap:6px;padding:4px 2px;font-size:13px}
+.delivery-state strong{font-weight:500;color:#bccee1;text-align:right}
+@media(max-width:540px){.passport-field{grid-template-columns:minmax(0,1fr)}}

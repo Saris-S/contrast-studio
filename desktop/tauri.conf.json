@@ -1,0 +1,15 @@
+{
+  "$schema": "https://schema.tauri.app/config/2",
+  "productName": "Contrast Studio",
+  "version": "0.1.0",
+  "identifier": "studio.contrast.editor",
+  "build": { "frontendDist": "startup" },
+  "app": {
+    "windows": [],
+    "security": { "capabilities": [] }
+  },
+  "bundle": {
+    "active": false,
+    "icon": ["icons/icon.ico"]
+  }
+}

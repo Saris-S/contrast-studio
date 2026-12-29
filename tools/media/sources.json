@@ -1,0 +1,43 @@
+{
+  "ffmpeg": {
+    "file": "ffmpeg-8.1.4.tar.xz",
+    "url": "https://ffmpeg.org/releases/ffmpeg-8.1.4.tar.xz",
+    "sha256": "8155bdaf6640bfcec206d543a152832d1737a225eb64edf7d9e4f912f0f04bac",
+    "license": "GPL-3.0-or-later",
+    "notices": [
+      "LICENSE.md",
+      "COPYING.GPLv3",
+      "COPYING.GPLv2",
+      "COPYING.LGPLv2.1",
+      "COPYING.LGPLv3"
+    ]
+  },
+  "x264": {
+    "file": "x264-0480cb05fa188d37ae87e8f4fd8f1aea3711f7ee.tar.gz",
+    "url": "https://code.videolan.org/videolan/x264/-/archive/0480cb05fa188d37ae87e8f4fd8f1aea3711f7ee/x264-0480cb05fa188d37ae87e8f4fd8f1aea3711f7ee.tar.gz",
+    "sha256": "d0967a1348c85dfde363bb52610403be898171493100561efa0dd05d5fd1ae50",
+    "license": "GPL-2.0-or-later",
+    "notices": [
+      "COPYING",
+      "AUTHORS"
+    ]
+  },
+  "dav1d": {
+    "file": "dav1d-1.6.0.tar.xz",
+    "url": "https://download.videolan.org/pub/videolan/dav1d/1.6.0/dav1d-1.6.0.tar.xz",
+    "sha256": "bf6e056c1260cd0de03bacc41a49c738809750c7c3544ec2629070dc512562b7",
+    "license": "BSD-2-Clause",
+    "notices": [
+      "COPYING"
+    ]
+  },
+  "zlib": {
+    "file": "zlib-1.4.tar.gz",
+    "url": "https://zlib.net/zlib-1.4.tar.gz",
+    "sha256": "02dd159783677a749c04adbdd02b55b8a2bcc7e054f51b76b549199a916ad584",
+    "license": "Zlib",
+    "notices": [
+      "LICENSE"
+    ]
+  }
+}
