@@ -6,13 +6,43 @@
 
 [**Download installer**](https://github.com/Saris-S/contrast-studio/releases/download/v0.1.0-beta.1/Contrast-Studio-0.1.0-windows-x64-setup.exe) | [Portable ZIP](https://github.com/Saris-S/contrast-studio/releases/download/v0.1.0-beta.1/Contrast-Studio-0.1.0-windows-x64-portable.zip) | [Release notes](https://github.com/Saris-S/contrast-studio/releases/tag/v0.1.0-beta.1) | [SHA-256 checksums](https://github.com/Saris-S/contrast-studio/releases/download/v0.1.0-beta.1/SHA256SUMS.txt)
 
-## A one-frame color repair
+[Open the app](#open-the-app) | [Connect a local AI agent](#connect-a-local-ai-agent)
 
-| Frame 6 before | Frame 6 after |
-| :---: | :---: |
-| ![A blue cast turns the setting sun green and darkens the sail.](docs/figures/harbor-before.png) | ![The same boat and lighthouse in warm sunset light after a color correction.](docs/figures/harbor-after.png) |
+## Five repairs in one AI-generated animation
 
-For this test we introduced a blue cast on one frame of an 11-frame animation. An MCP client previewed and applied a red and green channel adjustment on frame 6. The editor returned identical images for the other ten timeline frames before and after the edit. The exported MP4 passed the editor's [frame checks](docs/rendering.md).
+An AI agent reviewed this bear animation frame by frame. When we replayed the edits in Contrast Studio, all 211 frames across both clips matched the approved result pixel for pixel.
+
+Each 18-second loop shows the problem first, then replays the same frames after repair. We measured the full-resolution frames before GIF compression.
+
+### Match scale and color across a cut
+
+The bear changes pose as it moves. Tracking 495 points in the background revealed a separate jump in scale and color across the whole scene.
+
+![Clip 1 and Clip 2 alternate before and after alignment. The horizontal scale difference falls from 1.26% to under 0.01% and the color difference from 1.45 to 0.21 ΔE.](https://raw.githubusercontent.com/Saris-S/contrast-studio/main/.github/examples/bear-scale-and-color.gif)
+
+### Restore a missing toe and claw
+
+The agent fitted a mask to each pose and blended in supplied artwork for the missing toe. Watch the short claw beside the muzzle as the paw rises.
+
+![Four claws are visible on the raised paw before repair. The restored fifth claw moves with the paw through four successive frames.](https://raw.githubusercontent.com/Saris-S/contrast-studio/main/.github/examples/bear-missing-claw.gif)
+
+### Remove a one-frame color flash
+
+Pink and turquoise patches appear on the bear's forehead for a single frame. Aligning the neighboring frames let the agent recover the fur color while keeping the original shading.
+
+![The color flash on frame 61 disappears. Measured color deviation drops by 86%.](https://raw.githubusercontent.com/Saris-S/contrast-studio/main/.github/examples/bear-color-flash.gif)
+
+### Stabilize flickering fur
+
+The difference map below the close-up amplifies brightness changes eightfold. After repair, the scattered speckles fade while the bear keeps breathing.
+
+![The fur stops flickering between frames 79 and 80. Texture similarity across 23 matching regions rises from 0.792 to 0.975.](https://raw.githubusercontent.com/Saris-S/contrast-studio/main/.github/examples/bear-texture-flicker.gif)
+
+### Catch an artifact left by the first repair
+
+A second inspection caught a bright speck between the claws. The agent removed it on frame 41, preserving the highlights on the claws and leaving both neighboring frames untouched.
+
+![A close-up shows the stray highlight between the claws before and after cleanup. Peak brightness in the affected area drops from 150 to 20 on a scale of 0 to 255.](https://raw.githubusercontent.com/Saris-S/contrast-studio/main/.github/examples/bear-stray-highlight.gif)
 
 ## Open the app
 
